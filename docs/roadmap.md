@@ -36,14 +36,28 @@ Código:
 - [x] Cadastro do veículo (moto, carro ou outro): nome, placa opcional (formato antigo e Mercosul), km inicial
 - [x] Criar o plano de manutenção padrão (`src/lib/plano-padrao.ts`) conforme o tipo do veículo
 
+## Melhorias v1 — multi-veículo, abastecimento inteligente, PWA e relatório (PR #18)
+
+- [x] `/ui-kit` responde 404 fora do `npm run dev`
+- [x] Veículo com `tipo` (moto, carro, outro) e `capacidade_tanque` opcional (migrações `20261210160000` e `20261210170000`)
+- [x] Planos padrão distintos: moto (corrente, pneus, freios…) e carro (rodízio, alinhamento e balanceamento, correia…)
+- [x] Autonomia restante estimada (`src/lib/calculos/autonomia.ts`): capacidade, km desde o último tanque cheio e média
+- [x] Seletor de veículo no cabeçalho (cookie httpOnly; a troca confere o dono no banco)
+- [x] Abastecimento: preencha dois entre litros, valor total e preço por litro e o terceiro é calculado; postos recentes como sugestão
+- [x] PWA instalável: manifest com tema `#2E3236`, ícones normais e maskable, service worker leve, página `/offline`
+- [x] Sem sinal no posto: abastecimento vai para a fila no IndexedDB e é enviado sozinho quando a conexão volta (sem duplicar)
+- [x] Relatório de manutenção (`/relatorio`) pronto para "Salvar como PDF", para mostrar na revenda
+- [ ] Cadastrar mais veículos depois do primeiro (tela "Meus veículos")
+- [ ] Editar capacidade do tanque e dados do veículo
+
 ## Commit 6 — Abastecimentos e consumo
 
-- [ ] Formulário: data, km, litros, valor total, tanque cheio, posto
-- [ ] Preço por litro calculado pelo banco (coluna `preco_litro`)
-- [ ] Consumo (km/l) entre tanques cheios com `src/lib/calculos/consumo.ts`
+- [x] Formulário: data, km, litros, valor total, tanque cheio, posto (PR #18)
+- [x] Preço por litro calculado pelo banco (coluna `preco_litro`)
+- [x] Consumo (km/l) entre tanques cheios com `src/lib/calculos/consumo.ts`
 - [ ] Lista com editar e excluir (excluir já remove a leitura do hodômetro no banco)
-- [ ] Avisar se o km for menor que a última leitura
-- [ ] Validação com Zod no servidor
+- [x] Avisar se o km for menor que a última leitura
+- [x] Validação com Zod no servidor
 
 ## Commit 7 — Plano de manutenção e registro de manutenções
 
