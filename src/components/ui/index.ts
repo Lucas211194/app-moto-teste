@@ -1,4 +1,5 @@
 export { Button, type ButtonProps } from "./button";
+export { estiloBotao } from "./estilo-botao";
 export { Card, EmptyState, Skeleton, Stat } from "./card";
 export { Input, Select, Textarea, type InputProps, type TextareaProps } from "./field";
 export { Plate } from "./plate";
