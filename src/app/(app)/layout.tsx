@@ -10,8 +10,8 @@ import { contextoVeiculo } from "@/lib/veiculos/dados";
 /** Moldura da área logada: cabeçalho com o seletor de veículo e navegação no rodapé. */
 export default function AppLayout({ children }: LayoutProps<"/">) {
   return (
-    <div className="mx-auto min-h-dvh max-w-md px-5 pt-[max(1rem,env(safe-area-inset-top))] pb-28 print:max-w-none print:p-0">
-      <header className="mb-6 flex items-center justify-between gap-3 print:hidden">
+    <div className="mx-auto min-h-dvh max-w-md px-5 pt-[max(1rem,env(safe-area-inset-top))] pb-nav print:max-w-none print:p-0">
+      <header className="mb-6 flex flex-wrap items-center justify-between gap-x-3 gap-y-2 print:hidden">
         <Link href="/" aria-label="Rodagem, início">
           <Logo tamanho={32} />
         </Link>
@@ -22,7 +22,7 @@ export default function AppLayout({ children }: LayoutProps<"/">) {
       <Suspense>
         <Fila />
       </Suspense>
-      {children}
+      <main id="conteudo">{children}</main>
       <NavInferior />
     </div>
   );

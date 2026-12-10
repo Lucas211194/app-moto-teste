@@ -56,7 +56,7 @@ export function FormLogin() {
           />
           <Link
             href="/esqueci-senha"
-            className="justify-self-end text-caption font-medium text-accent"
+            className="inline-flex min-h-11 items-center justify-self-end text-caption font-medium text-accent"
           >
             Esqueci minha senha
           </Link>
@@ -68,7 +68,10 @@ export function FormLogin() {
 
       <p className="text-center text-caption text-ink-muted">
         Ainda não tem conta?{" "}
-        <Link href="/cadastro" className="font-semibold text-accent">
+        <Link
+          href="/cadastro"
+          className="inline-flex min-h-11 items-center px-1 font-semibold text-accent"
+        >
           Criar conta
         </Link>
       </p>

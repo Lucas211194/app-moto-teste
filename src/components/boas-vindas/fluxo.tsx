@@ -4,7 +4,7 @@ import Image from "next/image";
 import { useActionState, useEffect, useState } from "react";
 import { Aviso, BotaoEnviar } from "@/components/auth/partes";
 import { ILUSTRACOES, SilhuetaVeiculo } from "@/components/marca";
-import { Button, Input, Plate, Select } from "@/components/ui";
+import { BarraAcao, Button, Input, Plate, Select } from "@/components/ui";
 import { cn } from "@/lib/cn";
 import { UFS, type SiglaUF } from "@/lib/localizacao/ufs";
 import {
@@ -143,7 +143,7 @@ function EtapaPerfil({
   }
 
   return (
-    <form action={acao} className="grid gap-5" noValidate>
+    <form action={acao} className="grid grid-cols-[minmax(0,1fr)] gap-5" noValidate>
       <div className="grid gap-1.5">
         <h1 className="text-display font-semibold tracking-tight">Sobre você</h1>
         <p className="text-body text-ink-muted">
@@ -195,7 +195,9 @@ function EtapaPerfil({
       </fieldset>
 
       {estado.mensagem && <Aviso tom="erro">{estado.mensagem}</Aviso>}
-      <BotaoEnviar>Continuar</BotaoEnviar>
+      <BarraAcao>
+        <BotaoEnviar>Continuar</BotaoEnviar>
+      </BarraAcao>
     </form>
   );
 }
@@ -219,7 +221,7 @@ function EtapaVeiculo({ aoVoltar }: { aoVoltar: () => void }) {
   const [placa, setPlaca] = useState("");
 
   return (
-    <form action={acao} className="grid gap-5" noValidate>
+    <form action={acao} className="grid grid-cols-[minmax(0,1fr)] gap-5" noValidate>
       <div className="grid gap-1.5">
         <h1 className="text-display font-semibold tracking-tight">Seu primeiro veículo</h1>
         <p className="text-body text-ink-muted">Depois você pode cadastrar outros.</p>
@@ -326,12 +328,12 @@ function EtapaVeiculo({ aoVoltar }: { aoVoltar: () => void }) {
       </p>
 
       {estado.mensagem && <Aviso tom="erro">{estado.mensagem}</Aviso>}
-      <div className="grid gap-2">
+      <BarraAcao>
         <BotaoEnviar>Concluir</BotaoEnviar>
         <Button type="button" variant="ghost" size="lg" onClick={aoVoltar}>
           Voltar
         </Button>
-      </div>
+      </BarraAcao>
     </form>
   );
 }

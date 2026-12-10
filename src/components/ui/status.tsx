@@ -16,14 +16,44 @@ const bar: Record<Tone, string> = {
   neutral: "bg-ink-muted/40",
 };
 
+/** Forma diferente para cada estado: quem não distingue cores ainda vê a diferença. */
+export function IconeTom({ tone, className }: { tone: Tone; className?: string }) {
+  const comum = {
+    fill: "none",
+    stroke: "currentColor",
+    strokeWidth: 2.2,
+    strokeLinecap: "round",
+    strokeLinejoin: "round",
+  } as const;
+  return (
+    <svg viewBox="0 0 16 16" className={cn("size-3.5 shrink-0", className)} aria-hidden>
+      {tone === "success" && <path d="m3.5 8.5 3 3 6-7" {...comum} />}
+      {tone === "warning" && (
+        <>
+          <circle cx="8" cy="8" r="6" {...comum} />
+          <path d="M8 4.8V8l2 1.4" {...comum} />
+        </>
+      )}
+      {tone === "danger" && (
+        <>
+          <path d="M8 2 14.5 13.5h-13Z" {...comum} />
+          <path d="M8 6.5v3M8 11.6v.1" {...comum} />
+        </>
+      )}
+      {tone === "neutral" && <circle cx="8" cy="8" r="2.5" fill="currentColor" />}
+    </svg>
+  );
+}
+
 export function StatusTag({ tone, children }: { tone: Tone; children: React.ReactNode }) {
   return (
     <span
       className={cn(
-        "inline-flex h-6 items-center rounded-full px-2.5 text-caption font-semibold whitespace-nowrap",
+        "inline-flex h-6 items-center gap-1 rounded-full px-2.5 text-caption font-semibold whitespace-nowrap",
         tag[tone],
       )}
     >
+      <IconeTom tone={tone} />
       {children}
     </span>
   );

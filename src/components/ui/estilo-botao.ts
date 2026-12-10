@@ -14,7 +14,7 @@ const variants: Record<Variant, string> = {
 const sizes: Record<Size, string> = {
   md: "h-11 px-4 text-body",
   lg: "h-13 px-5 text-body w-full",
-  icon: "size-11",
+  icon: "size-11 min-w-[var(--alvo-min)]",
 };
 
 /**
@@ -23,7 +23,8 @@ const sizes: Record<Size, string> = {
  */
 export function estiloBotao(variant: Variant = "primary", size: Size = "md") {
   return cn(
-    "inline-flex shrink-0 items-center justify-center gap-2 rounded-control font-semibold",
+    // min-h segue o Ajuste "botões maiores" (48 px ou mais)
+    "inline-flex min-h-[var(--alvo-min)] shrink-0 items-center justify-center gap-2 rounded-control font-semibold",
     "transition-colors duration-150 select-none disabled:cursor-not-allowed disabled:opacity-50",
     variants[variant],
     sizes[size],
