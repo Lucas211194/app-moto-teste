@@ -51,6 +51,8 @@ npm run dev                  # http://localhost:3000
 
 Banco: aplique os arquivos de `supabase/migrations/` em ordem (SQL Editor do Supabase ou `supabase db push`).
 
+Passo a passo completo (Zorin OS/Ubuntu, celular na mesma rede): [docs/testar-no-notebook.md](docs/testar-no-notebook.md).
+
 ## Scripts
 
 | Comando             | O que faz                                          |
