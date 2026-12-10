@@ -10,20 +10,20 @@ Antes de codar (painel do Supabase — [supabase.md](supabase.md)):
 - [ ] Aplicar as 3 migrações em ordem
 - [ ] Site URL e Redirect URLs
 - [ ] Confirmação de e-mail ligada, senha mínima de 8 com letras e números
-- [ ] SMTP próprio (sem isso o e-mail só chega para membros do projeto)
-- [ ] Provedor Google com Client ID/Secret e callback `https://tpgkhjgnnyehumgyszbt.supabase.co/auth/v1/callback`
+- [x] SMTP próprio (sem isso o e-mail só chega para membros do projeto)
+- [x] Provedor Google com Client ID/Secret e callback `https://tpgkhjgnnyehumgyszbt.supabase.co/auth/v1/callback`
 
 Código:
 
-- [ ] Clientes do Supabase com `@supabase/ssr` (navegador e servidor), lendo `NEXT_PUBLIC_SUPABASE_URL` e `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`
-- [ ] Renovação da sessão e proteção de rotas (conferir no guia de autenticação do Next 16, em `node_modules/next/dist/docs`, se o arquivo é `proxy.ts`)
-- [ ] Tela de **login** (e-mail/senha + botão Google)
-- [ ] Tela de **cadastro** com caixa obrigatória "Li e aceito os Termos de Uso e a Política de Privacidade"; gravar `termos_aceitos_em` e `termos_versao`
-- [ ] Primeiro acesso com Google pede o mesmo aceite antes de entrar
-- [ ] **Esqueci minha senha** + tela de nova senha
-- [ ] Rota `/auth/callback` (troca do código por sessão)
-- [ ] Sair
-- [ ] Validação com Zod no servidor; mensagens de erro que não revelam se o e-mail existe
+- [x] Clientes do Supabase com `@supabase/ssr` (navegador e servidor), lendo `NEXT_PUBLIC_SUPABASE_URL` e `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`
+- [x] Renovação da sessão e proteção de rotas (conferir no guia de autenticação do Next 16, em `node_modules/next/dist/docs`, se o arquivo é `proxy.ts`)
+- [x] Tela de **login** (e-mail/senha + botão Google)
+- [x] Tela de **cadastro** com caixa obrigatória "Li e aceito os Termos de Uso e a Política de Privacidade"; gravar `termos_aceitos_em` e `termos_versao`
+- [x] Primeiro acesso com Google pede o mesmo aceite antes de entrar
+- [x] **Esqueci minha senha** + tela de nova senha
+- [x] Rota `/auth/callback` (troca do código por sessão)
+- [x] Sair
+- [x] Validação com Zod no servidor; mensagens de erro que não revelam se o e-mail existe
 - [ ] Teste de RLS: usuário A não lê nem altera dados do usuário B
 
 ## Commit 5 — Primeiro acesso: perfil, cidade e cadastro da moto (8, 13, 15)

@@ -6,7 +6,7 @@ Projeto: `tpgkhjgnnyehumgyszbt` · plano grátis · região us-west-2 (Estados U
 
 ## Projeto
 
-- [ ] **Renomear o projeto** para `minha-moto` (Settings → General). Ele foi criado com o nome errado, `app-hqs-mangas`. A URL não muda.
+- [x] **Renomear o projeto** para `minha-moto` (Settings → General). Ele foi criado com o nome errado, `app-hqs-mangas`. A URL não muda.
 - [x] RLS automático em tabelas novas ligado
 - [x] Acesso automático da API a tabelas novas **desligado** (as permissões estão em `20261210125000_permissoes_api.sql`)
 - [ ] Aplicar as migrações de `supabase/migrations/` em ordem
@@ -21,7 +21,7 @@ Projeto: `tpgkhjgnnyehumgyszbt` · plano grátis · região us-west-2 (Estados U
 - [ ] **E-mail**: ligado, com **"Confirm email"** ligado
 - [ ] **Senha**: mínimo de 8 caracteres, exigindo letras e números
 - [ ] **Leaked password protection** (bloqueia senhas que já vazaram): ligar se o plano permitir
-- [ ] **Google**: ligar com o Client ID e o Secret do Google Cloud Console. No Google, cadastrar a URL de retorno `https://tpgkhjgnnyehumgyszbt.supabase.co/auth/v1/callback`
+- [x] **Google**: ligar com o Client ID e o Secret do Google Cloud Console. No Google, cadastrar a URL de retorno `https://tpgkhjgnnyehumgyszbt.supabase.co/auth/v1/callback`
 - [ ] Opcional: **CAPTCHA** (Cloudflare Turnstile) no cadastro e login, contra robôs
 
 ## Authentication → Rate Limits
@@ -30,8 +30,17 @@ Projeto: `tpgkhjgnnyehumgyszbt` · plano grátis · região us-west-2 (Estados U
 
 ## Authentication → Emails
 
-- [ ] **SMTP próprio** (ex.: Resend ou Brevo, ambos com plano grátis). O e-mail padrão do Supabase só envia para membros da equipe do projeto e tem limite muito baixo, então sem isso cadastro e "esqueci a senha" não funcionam para outras pessoas
+- [x] **SMTP próprio** (Brevo, `smtp-relay.brevo.com:587`; ex.: Resend ou Brevo, ambos com plano grátis). O e-mail padrão do Supabase só envia para membros da equipe do projeto e tem limite muito baixo, então sem isso cadastro e "esqueci a senha" não funcionam para outras pessoas
 - [ ] Traduzir os modelos de e-mail (confirmação, redefinir senha, troca de e-mail) para português
+- [ ] Trocar o link dos modelos para o formato `token_hash`. Assim o link funciona mesmo se a pessoa abrir o e-mail em outro aparelho (o formato padrão só funciona no mesmo navegador em que ela pediu):
+
+  | Modelo               | Link                                                                                     |
+  | -------------------- | ---------------------------------------------------------------------------------------- |
+  | Confirm signup       | `{{ .SiteURL }}/auth/confirm?token_hash={{ .TokenHash }}&type=email&next=/`              |
+  | Reset password       | `{{ .SiteURL }}/auth/confirm?token_hash={{ .TokenHash }}&type=recovery&next=/nova-senha` |
+  | Change email address | `{{ .SiteURL }}/auth/confirm?token_hash={{ .TokenHash }}&type=email_change&next=/`       |
+
+  Sem essa troca o app continua funcionando pelo `/auth/callback`, mas só no mesmo navegador.
 
 ## Sua conta do Supabase
 
