@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Reportar uma falha de segurança
+    url: https://github.com/Lucas211194/app-moto-teste/security/advisories/new
+    about: Não abra issue pública para vulnerabilidades. Use o reporte privado.
