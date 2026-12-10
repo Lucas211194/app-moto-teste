@@ -65,13 +65,15 @@ export function SeletorVeiculo({
         disabled={veiculos.length < 2}
         aria-haspopup="dialog"
         className={cn(
-          "flex min-w-0 items-center gap-2 rounded-full border border-line bg-surface py-1.5 pr-3 pl-2 text-left",
+          "ml-auto flex min-h-11 max-w-full min-w-0 items-center gap-2 rounded-full border border-line bg-surface py-1.5 pr-3 pl-2 text-left",
           "transition-shadow enabled:hover:shadow-soft disabled:cursor-default",
           pendente && "opacity-60",
         )}
       >
         <IconeVeiculo tipo={atual.tipo} className="h-6 w-9 shrink-0 text-accent" />
-        <span className="truncate text-caption font-semibold">{atual.nome}</span>
+        <span className="line-clamp-2 text-caption leading-tight font-semibold break-words">
+          {atual.nome}
+        </span>
         {veiculos.length > 1 && (
           <svg viewBox="0 0 20 20" className="size-4 shrink-0 text-ink-muted" aria-hidden>
             <path

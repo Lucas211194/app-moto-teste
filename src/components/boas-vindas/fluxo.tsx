@@ -143,7 +143,7 @@ function EtapaPerfil({
   }
 
   return (
-    <form action={acao} className="grid gap-5" noValidate>
+    <form action={acao} className="grid grid-cols-[minmax(0,1fr)] gap-5" noValidate>
       <div className="grid gap-1.5">
         <h1 className="text-display font-semibold tracking-tight">Sobre você</h1>
         <p className="text-body text-ink-muted">
@@ -221,7 +221,7 @@ function EtapaVeiculo({ aoVoltar }: { aoVoltar: () => void }) {
   const [placa, setPlaca] = useState("");
 
   return (
-    <form action={acao} className="grid gap-5" noValidate>
+    <form action={acao} className="grid grid-cols-[minmax(0,1fr)] gap-5" noValidate>
       <div className="grid gap-1.5">
         <h1 className="text-display font-semibold tracking-tight">Seu primeiro veículo</h1>
         <p className="text-body text-ink-muted">Depois você pode cadastrar outros.</p>

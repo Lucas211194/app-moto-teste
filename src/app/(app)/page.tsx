@@ -47,7 +47,7 @@ async function Conteudo({ searchParams }: Pick<PageProps<"/">, "searchParams">) 
         <div className="flex items-center gap-4">
           <IconeVeiculo tipo={atual.tipo} className="h-12 w-20 shrink-0 text-accent" />
           <div className="grid min-w-0 gap-0.5">
-            <p className="truncate text-title font-semibold">{atual.nome}</p>
+            <p className="text-title font-semibold break-words">{atual.nome}</p>
             <p className="tabular text-caption text-ink-muted">
               {atual.kmAtual != null ? fmtKm(atual.kmAtual) : "Km não informado"}
             </p>
@@ -103,7 +103,7 @@ async function Conteudo({ searchParams }: Pick<PageProps<"/">, "searchParams">) 
               <li key={a.id} className="flex items-center justify-between gap-3 py-3">
                 <div className="grid min-w-0">
                   <span className="text-body font-medium">{fmtData(a.data)}</span>
-                  <span className="truncate text-caption text-ink-muted">
+                  <span className="text-caption break-words text-ink-muted">
                     {fmtKm(a.km)} · {fmtLitros(a.litros)}
                     {a.posto ? ` · ${a.posto}` : ""}
                     {a.tanqueCheio ? "" : " · parcial"}
