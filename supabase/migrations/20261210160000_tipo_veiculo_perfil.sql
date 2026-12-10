@@ -10,6 +10,27 @@ alter table public.veiculos drop constraint if exists veiculos_tipo_check;
 alter table public.veiculos
   add constraint veiculos_tipo_check check (tipo in ('moto', 'carro', 'outro'));
 
+-- Ajusta dados antigos antes de criar os limites
+update public.profiles set nome = nullif(left(btrim(nome), 80), '') where nome is not null;
+update public.profiles set cidade = null, uf = null where cidade is null or uf is null;
+
+-- O gatilho de cadastro copia o nome do Google: corta em 80 e ignora vazio,
+-- senão um nome longo travaria a criação da conta.
+create or replace function public.criar_perfil_novo_usuario()
+returns trigger
+language plpgsql
+security definer set search_path = ''
+as $$
+begin
+  insert into public.profiles (user_id, nome)
+  values (
+    new.id,
+    nullif(left(btrim(coalesce(new.raw_user_meta_data ->> 'full_name', new.raw_user_meta_data ->> 'name', '')), 80), '')
+  );
+  return new;
+end;
+$$;
+
 alter table public.profiles drop constraint if exists profiles_nome_tamanho;
 alter table public.profiles
   add constraint profiles_nome_tamanho check (nome is null or char_length(nome) between 1 and 80);
