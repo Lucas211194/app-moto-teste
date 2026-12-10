@@ -19,16 +19,16 @@ export const senhaNova = z
   .regex(/\p{L}/u, "A senha precisa ter pelo menos uma letra.")
   .regex(/\d/, "A senha precisa ter pelo menos um número.");
 
-export const loginSchema = z.object({
+export const loginSchema = z.strictObject({
   email,
   senha: z.string({ error: "Informe a senha." }).min(1, "Informe a senha.").max(72),
 });
 
 export const cadastroSchema = z
-  .object({
+  .strictObject({
     email,
     senha: senhaNova,
-    confirmacao: z.string(),
+    confirmacao: z.string().max(72),
     termos: z.literal("on", { error: "Para criar a conta, aceite os termos e a política." }),
   })
   .refine((d) => d.senha === d.confirmacao, {
@@ -36,16 +36,16 @@ export const cadastroSchema = z
     message: "As senhas não são iguais.",
   });
 
-export const esqueciSchema = z.object({ email });
+export const esqueciSchema = z.strictObject({ email });
 
 export const novaSenhaSchema = z
-  .object({ senha: senhaNova, confirmacao: z.string() })
+  .strictObject({ senha: senhaNova, confirmacao: z.string().max(72) })
   .refine((d) => d.senha === d.confirmacao, {
     path: ["confirmacao"],
     message: "As senhas não são iguais.",
   });
 
-export const aceiteSchema = z.object({
+export const aceiteSchema = z.strictObject({
   termos: z.literal("on", { error: "Para continuar, aceite os termos e a política." }),
 });
 
@@ -61,11 +61,19 @@ export function errosPorCampo(erro: z.ZodError): ErrosCampos {
   return saida;
 }
 
-/** Converte o FormData em objeto simples (só valores de texto). */
-export function dadosDoForm(formData: FormData): Record<string, string> {
-  const saida: Record<string, string> = {};
-  for (const [chave, valor] of formData.entries()) {
-    if (typeof valor === "string") saida[chave] = valor;
+/**
+ * Lê do FormData só os campos esperados (lista branca). Campos internos do
+ * Next e qualquer campo extra enviado por um atacante ficam de fora; o schema
+ * estrito barra o que sobrar.
+ */
+export function dadosDoForm<const C extends string>(
+  formData: FormData,
+  campos: readonly C[],
+): Partial<Record<C, string>> {
+  const saida: Partial<Record<C, string>> = {};
+  for (const campo of campos) {
+    const valor = formData.get(campo);
+    if (typeof valor === "string") saida[campo] = valor;
   }
   return saida;
 }

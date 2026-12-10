@@ -24,7 +24,7 @@ Código:
 - [x] Rota `/auth/callback` (troca do código por sessão)
 - [x] Sair
 - [x] Validação com Zod no servidor; mensagens de erro que não revelam se o e-mail existe
-- [ ] Teste de RLS: usuário A não lê nem altera dados do usuário B
+- [x] Teste de RLS: usuário A não lê nem altera dados do usuário B (`supabase/tests/isolamento.sql`, roda no CI)
 
 ## Commit 5 — Primeiro acesso: perfil, cidade e cadastro da moto (8, 13, 15)
 

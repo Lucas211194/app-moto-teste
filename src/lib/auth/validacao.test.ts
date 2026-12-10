@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { cadastroSchema, errosPorCampo, loginSchema, senhaNova } from "./validacao";
+import { cadastroSchema, dadosDoForm, errosPorCampo, loginSchema, senhaNova } from "./validacao";
 
 describe("senhaNova", () => {
   it("exige 8 caracteres, letra e número", () => {
@@ -35,6 +35,22 @@ describe("cadastroSchema", () => {
     const r = cadastroSchema.safeParse({ ...base, confirmacao: "outra123" });
     expect(r.success).toBe(false);
     if (!r.success) expect(errosPorCampo(r.error).confirmacao).toBe("As senhas não são iguais.");
+  });
+});
+
+describe("campos extras", () => {
+  it("o schema estrito recusa campos que não pertencem ao formulário", () => {
+    const r = loginSchema.safeParse({ email: "a@b.com", senha: "x", user_id: "outro-usuario" });
+    expect(r.success).toBe(false);
+  });
+
+  it("dadosDoForm lê só a lista branca", () => {
+    const fd = new FormData();
+    fd.set("email", "a@b.com");
+    fd.set("senha", "x");
+    fd.set("$ACTION_ID_abc", "");
+    fd.set("user_id", "outro-usuario");
+    expect(dadosDoForm(fd, ["email", "senha"])).toEqual({ email: "a@b.com", senha: "x" });
   });
 });
 

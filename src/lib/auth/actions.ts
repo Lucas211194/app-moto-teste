@@ -38,7 +38,7 @@ function limiteAtingido(erro: { status?: number; code?: string } | null) {
 
 // ─────────────────────────── Login ───────────────────────────
 export async function entrar(_: EstadoForm, formData: FormData): Promise<EstadoForm> {
-  const dados = dadosDoForm(formData);
+  const { next, ...dados } = dadosDoForm(formData, ["email", "senha", "next"]);
   const r = loginSchema.safeParse(dados);
   if (!r.success) return { erros: errosPorCampo(r.error), email: dados.email };
 
@@ -64,12 +64,12 @@ export async function entrar(_: EstadoForm, formData: FormData): Promise<EstadoF
     };
   }
 
-  redirect(destinoSeguro(dados.next));
+  redirect(destinoSeguro(next));
 }
 
 // ─────────────────────────── Cadastro ───────────────────────────
 export async function cadastrar(_: EstadoForm, formData: FormData): Promise<EstadoForm> {
-  const dados = dadosDoForm(formData);
+  const dados = dadosDoForm(formData, ["email", "senha", "confirmacao", "termos"]);
   const r = cadastroSchema.safeParse(dados);
   if (!r.success) return { erros: errosPorCampo(r.error), email: dados.email };
 
@@ -111,7 +111,7 @@ export async function cadastrar(_: EstadoForm, formData: FormData): Promise<Esta
 
 // ─────────────────────────── Esqueci a senha ───────────────────────────
 export async function pedirNovaSenha(_: EstadoForm, formData: FormData): Promise<EstadoForm> {
-  const dados = dadosDoForm(formData);
+  const dados = dadosDoForm(formData, ["email"]);
   const r = esqueciSchema.safeParse(dados);
   if (!r.success) return { erros: errosPorCampo(r.error), email: dados.email };
 
@@ -138,7 +138,7 @@ export async function pedirNovaSenha(_: EstadoForm, formData: FormData): Promise
 
 // ─────────────────────────── Nova senha ───────────────────────────
 export async function definirNovaSenha(_: EstadoForm, formData: FormData): Promise<EstadoForm> {
-  const r = novaSenhaSchema.safeParse(dadosDoForm(formData));
+  const r = novaSenhaSchema.safeParse(dadosDoForm(formData, ["senha", "confirmacao"]));
   if (!r.success) return { erros: errosPorCampo(r.error) };
 
   const supabase = await createClient();
@@ -164,7 +164,7 @@ export async function definirNovaSenha(_: EstadoForm, formData: FormData): Promi
 
 // ─────────────────────────── Aceite dos termos (primeiro acesso com Google) ───────────────────────────
 export async function aceitarTermos(_: EstadoForm, formData: FormData): Promise<EstadoForm> {
-  const dados = dadosDoForm(formData);
+  const { next, ...dados } = dadosDoForm(formData, ["termos", "next"]);
   const r = aceiteSchema.safeParse(dados);
   if (!r.success) return { erros: errosPorCampo(r.error) };
 
@@ -178,7 +178,7 @@ export async function aceitarTermos(_: EstadoForm, formData: FormData): Promise<
     .eq("user_id", data.user.id);
   if (error) return { mensagem: ERRO_GENERICO };
 
-  redirect(destinoSeguro(dados.next));
+  redirect(destinoSeguro(next));
 }
 
 // ─────────────────────────── Recusar os termos ───────────────────────────
