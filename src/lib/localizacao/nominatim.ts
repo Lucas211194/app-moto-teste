@@ -1,7 +1,9 @@
 import "server-only";
+import { extrairLugar, type Lugar } from "@/lib/viagem/extrair";
 import { extrairCidadeUf, type CidadeUf } from "./extrair";
 
 const URL_REVERSA = "https://nominatim.openstreetmap.org/reverse";
+const URL_BUSCA = "https://nominatim.openstreetmap.org/search";
 
 // Política do Nominatim: no máximo 1 requisição por segundo para o app inteiro.
 // As consultas entram numa fila; cada uma sai pelo menos 1 s depois da anterior.
@@ -51,4 +53,31 @@ export async function cidadeDasCoordenadas(lat: number, lon: number): Promise<Ci
   if (!resposta.ok) throw new Error(`nominatim ${resposta.status}`);
 
   return extrairCidadeUf(await resposta.json());
+}
+
+/**
+ * Texto digitado (cidade, endereço, posto) → lugar no Brasil. Usado só pelo
+ * planejador de viagem; o texto não é gravado nem registrado em log.
+ */
+export async function buscarLugar(texto: string): Promise<Lugar | null> {
+  await aguardarVez();
+
+  const url = new URL(URL_BUSCA);
+  url.search = new URLSearchParams({
+    format: "jsonv2",
+    q: texto,
+    countrycodes: "br",
+    limit: "1",
+    addressdetails: "1",
+    "accept-language": "pt-BR",
+  }).toString();
+
+  const resposta = await fetch(url, {
+    headers: { "User-Agent": userAgent(), Accept: "application/json" },
+    signal: AbortSignal.timeout(8000),
+    cache: "no-store",
+  });
+  if (!resposta.ok) throw new Error(`nominatim ${resposta.status}`);
+
+  return extrairLugar(await resposta.json());
 }
