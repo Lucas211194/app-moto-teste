@@ -160,3 +160,430 @@
     transition-duration: 0.01ms !important;
   }
 }
+
+/* ───────────── Abertura animada (src/components/abertura/abertura.tsx) ─────────────
+   0,0–1,5 s  câmera dentro da estrada, faixa passando; vai se afastando até o "R"
+   1,35–1,8 s o nome "Rodagem" aparece embaixo
+   2,05–2,45 s tudo some e mostra o app
+   O zoom é feito por quadros-chave (escala exponencial), então o afastamento parece
+   uma câmera de verdade, sem "pulo" no começo. */
+.abertura {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: var(--bg);
+  animation: abertura-sai 0.4s ease-in 2.05s forwards;
+}
+.abertura[data-pulou] {
+  animation: abertura-sai 0.18s ease-out forwards;
+}
+html[data-abertura="pular"] .abertura,
+html[data-animacao="reduzida"] .abertura {
+  display: none;
+}
+.abertura-cena {
+  display: grid;
+  justify-items: center;
+  gap: 1.25rem;
+  /* um pouco acima do centro, onde o olho já está */
+  translate: 0 -4vh;
+}
+.abertura-r {
+  height: 8.5rem;
+  width: auto;
+  overflow: visible;
+  shape-rendering: geometricPrecision;
+}
+.abertura-camera {
+  transform-box: view-box;
+  transform-origin: 0 0;
+  animation: abertura-camera 1.5s linear both;
+}
+.abertura-asfalto {
+  stroke: #885737;
+  stroke-width: 40;
+  stroke-linejoin: round;
+}
+.abertura-faixa {
+  stroke: #fff;
+  stroke-width: 3.5;
+  stroke-linecap: round;
+  stroke-dasharray: 10 8;
+  animation: abertura-faixa 1.6s cubic-bezier(0.2, 0.6, 0.3, 1) both;
+}
+.abertura-nome {
+  font-size: 2rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  animation: abertura-nome 0.45s cubic-bezier(0.2, 0.7, 0.3, 1) 1.35s both;
+}
+@keyframes abertura-camera {
+  0% {
+    transform: translate(-1192.5px, -2573px) scale(18);
+  }
+  10% {
+    transform: translate(-1090.5px, -2363px) scale(16.601);
+  }
+  20% {
+    transform: translate(-853.6px, -1870.9px) scale(13.327);
+  }
+  30% {
+    transform: translate(-592.5px, -1314.4px) scale(9.641);
+  }
+  40% {
+    transform: translate(-376.8px, -838.1px) scale(6.508);
+  }
+  50% {
+    transform: translate(-224.6px, -492.1px) scale(4.243);
+  }
+  60% {
+    transform: translate(-125.8px, -266.4px) scale(2.766);
+  }
+  70% {
+    transform: translate(-64.1px, -129.7px) scale(1.867);
+  }
+  80% {
+    transform: translate(-26.9px, -52px) scale(1.351);
+  }
+  90% {
+    transform: translate(-6.6px, -12.4px) scale(1.084);
+  }
+  100% {
+    transform: translate(0px, 0px) scale(1);
+  }
+}
+/* A faixa corre para baixo (como quem dirige para frente) e para no desenho do logo */
+@keyframes abertura-faixa {
+  from {
+    stroke-dashoffset: 0;
+  }
+  to {
+    stroke-dashoffset: 180;
+  }
+}
+@keyframes abertura-nome {
+  from {
+    opacity: 0;
+    translate: 0 0.75rem;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+@keyframes abertura-sai {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .abertura {
+    display: none;
+  }
+}
+@media print {
+  .abertura {
+    display: none;
+  }
+}
+
+/* ───────────── Acessibilidade (Ajustes; atributos data-* no <html>) ───────────── */
+
+/* Tamanho do texto: tudo é medido em rem, então espaços e botões crescem junto */
+html[data-texto="grande"] {
+  font-size: 112.5%;
+}
+html[data-texto="muito-grande"] {
+  font-size: 125%;
+}
+
+/* Área mínima de toque; "grandes" garante 48 px e mais espaço entre itens */
+:root {
+  --alvo-min: 2.75rem;
+  /* Dock do rodapé: tamanho de cada aba e altura total reservada (dock + espaço até a
+     borda, sem a área segura do iPhone). Usada pelo dock, pelo respiro do conteúdo
+     (pb-nav) e pelo botão fixo (BarraAcao), para nada ficar escondido atrás dele. */
+  --item-dock: 3.25rem;
+  --altura-nav: calc(var(--item-dock) + 0.75rem + 1rem);
+}
+html[data-alvos="grandes"] {
+  --alvo-min: 3.25rem;
+  --item-dock: 3.5rem;
+}
+/* Texto grande: as abas mostram o nome embaixo do ícone, então ficam mais altas */
+html:is([data-texto="grande"], [data-texto="muito-grande"]) {
+  --item-dock: 3.875rem;
+}
+html:is([data-texto="grande"], [data-texto="muito-grande"])[data-alvos="grandes"] {
+  --item-dock: 4.125rem;
+}
+
+/* ───────────── Dock do rodapé (src/components/app/nav-inferior.tsx) ───────────── */
+.dock {
+  position: fixed;
+  inset-inline: 0;
+  bottom: 0;
+  z-index: 20;
+  display: flex;
+  justify-content: center;
+  /* Centralizado de verdade: mesma folga dos dois lados, respeitando notch e bordas curvas */
+  padding-inline: max(1rem, env(safe-area-inset-left), env(safe-area-inset-right));
+  padding-top: 1.5rem;
+  padding-bottom: max(1rem, env(safe-area-inset-bottom));
+  /* Véu suave: o conteúdo some por trás do dock em vez de cortar seco */
+  background: linear-gradient(to top, var(--bg) 30%, color-mix(in srgb, var(--bg) 0%, transparent));
+  pointer-events: none;
+}
+.dock-lista {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  max-width: 100%;
+  padding: 0.375rem;
+  border-radius: 9999px;
+  background: var(--primary);
+  box-shadow:
+    0 1px 0 rgb(255 255 255 / 0.06) inset,
+    0 2px 6px rgb(0 0 0 / 0.12),
+    0 18px 40px -14px rgb(0 0 0 / 0.5);
+}
+.dock-item {
+  position: relative;
+  min-width: 0;
+}
+.dock-link {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  height: var(--item-dock);
+  min-width: var(--item-dock);
+  padding-inline: 1rem;
+  border-radius: 9999px;
+  font-size: var(--text-body);
+  font-weight: 600;
+  line-height: 1.1;
+  white-space: nowrap;
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.dock-link-inativo {
+  padding-inline: 0;
+  color: color-mix(in srgb, var(--primary-ink) 68%, transparent);
+  transition:
+    color 150ms,
+    background-color 150ms;
+}
+.dock-link-inativo:hover {
+  color: var(--primary-ink);
+  background: color-mix(in srgb, var(--primary-ink) 8%, transparent);
+}
+.dock-link:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+.dock-link:active {
+  scale: 0.96;
+}
+/* Nome escondido na tela, mas lido pelo leitor de tela */
+.dock-rotulo-oculto {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+/* Tablet e telas largas: dock um pouco mais arejado */
+@media (min-width: 48rem) {
+  .dock-lista {
+    gap: 0.5rem;
+    padding: 0.5rem;
+  }
+  .dock-link {
+    padding-inline: 1.25rem;
+  }
+  .dock-link-inativo {
+    padding-inline: 0;
+    min-width: calc(var(--item-dock) + 0.5rem);
+  }
+}
+/* Celular bem estreito (até 359 px): tudo cabe sem sobrepor */
+@media (max-width: 22.4375rem) {
+  .dock {
+    padding-inline: max(0.5rem, env(safe-area-inset-left), env(safe-area-inset-right));
+  }
+  .dock-lista {
+    gap: 0.125rem;
+  }
+  .dock-link {
+    padding-inline: 0.75rem;
+  }
+  .dock-link-inativo {
+    padding-inline: 0;
+    min-width: var(--alvo-min);
+  }
+}
+/* Alto contraste: ícones inativos com cor cheia */
+html[data-contraste="alto"] .dock-link-inativo {
+  color: var(--primary-ink);
+}
+/* Texto grande: todas as abas com nome, ícone em cima, dock ocupa a largura toda */
+html:is([data-texto="grande"], [data-texto="muito-grande"]) {
+  .dock-lista {
+    width: 100%;
+    max-width: 30rem;
+    border-radius: 1.625rem;
+  }
+  .dock-item {
+    flex: 1;
+  }
+  .dock-link,
+  .dock-link-inativo {
+    flex-direction: column;
+    gap: 0.125rem;
+    min-width: 0;
+    padding-inline: 0.125rem;
+    border-radius: 1.25rem;
+    /* Encolhe só em telas bem estreitas, para os nomes não encostarem */
+    font-size: min(var(--text-caption), 3.7vw);
+    letter-spacing: -0.01em;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    text-align: center;
+  }
+  .dock-link > span[aria-hidden] {
+    border-radius: 1.25rem;
+  }
+  .dock-rotulo-oculto {
+    position: static;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip-path: none;
+  }
+}
+
+/* Respiro no fim das telas com a barra do rodapé: barra + área segura + folga */
+@utility pb-nav {
+  padding-bottom: calc(var(--altura-nav) + env(safe-area-inset-bottom) + 1.5rem);
+}
+
+/* Alto contraste (html:root vence o seletor do tema escuro) */
+html:root[data-contraste="alto"] {
+  --ink: #000000;
+  --ink-muted: #2b2824;
+  --line: #6b6359;
+  --accent: #6e4428;
+  --primary: #15181b;
+}
+@media (prefers-color-scheme: dark) {
+  html:root[data-contraste="alto"]:not([data-theme="light"]) {
+    --ink: #ffffff;
+    --ink-muted: #e4ded6;
+    --line: #8d867c;
+    --accent: #e0a87c;
+    --primary: #f4f1ec;
+  }
+}
+html:root[data-contraste="alto"][data-theme="dark"] {
+  --ink: #ffffff;
+  --ink-muted: #e4ded6;
+  --line: #8d867c;
+  --accent: #e0a87c;
+  --primary: #f4f1ec;
+}
+html[data-contraste="alto"] a {
+  text-decoration-line: underline;
+  text-underline-offset: 0.15em;
+}
+html[data-contraste="alto"] :focus-visible {
+  outline-width: 3px;
+}
+
+/* Daltonismo: azul (em dia), laranja (perto), vermelhão (vencido) — paleta Okabe-Ito,
+   distinguível em protanopia, deuteranopia e tritanopia. Ícones e textos também
+   indicam o estado, então a cor nunca é a única pista. */
+html:root[data-cores="daltonismo"] {
+  --success: #005a8d;
+  --success-soft: #e1eef7;
+  --warning: #8a5300;
+  --warning-soft: #fdf0d5;
+  --danger: #b33f00;
+  --danger-soft: #fbe5d9;
+}
+@media (prefers-color-scheme: dark) {
+  html:root[data-cores="daltonismo"]:not([data-theme="light"]) {
+    --success: #56b4e9;
+    --success-soft: #10283a;
+    --warning: #e6a23c;
+    --warning-soft: #34270f;
+    --danger: #f08a4b;
+    --danger-soft: #3a2012;
+  }
+}
+
+/* Animações desligadas pelo Ajustes (além do "reduzir movimento" do sistema) */
+html[data-animacao="reduzida"] *,
+html[data-animacao="reduzida"] *::before,
+html[data-animacao="reduzida"] *::after {
+  animation-duration: 0.01ms !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+
+/* Uma mão (esquerda): espelha a navegação do rodapé e a posição das ações */
+html[data-mao="esquerda"] .mao-espelhar {
+  flex-direction: row-reverse;
+}
+
+/* Link "pular para o conteúdo": só aparece ao navegar pelo teclado */
+.pular-conteudo {
+  position: absolute;
+  left: 0.75rem;
+  top: -4rem;
+  z-index: 50;
+  border-radius: var(--radius-control);
+  background: var(--primary);
+  color: var(--primary-ink);
+  padding: 0.75rem 1rem;
+  font-weight: 600;
+}
+.pular-conteudo:focus {
+  top: 0.75rem;
+}
+
+/* Impressão / "Salvar como PDF": sempre claro, sem sombras, margens de A4 */
+@media print {
+  /* html:root:not(...) vence :root:not([data-theme="light"]) do tema escuro */
+  html:root:not([data-theme="__print"]) {
+    color-scheme: light;
+    --bg: #ffffff;
+    --surface: #ffffff;
+    --surface-2: #f4f1ec;
+    --ink: #111111;
+    --ink-muted: #555049;
+    --line: #d8d1c6;
+    --accent: #8a5a3b;
+    --accent-soft: #f2e6db;
+    --shadow-color: 0 0 0;
+  }
+  @page {
+    size: A4;
+    margin: 16mm 14mm;
+  }
+  * {
+    box-shadow: none !important;
+  }
+  .quebra-evitar {
+    break-inside: avoid;
+  }
+}

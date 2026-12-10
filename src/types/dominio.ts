@@ -13,11 +13,16 @@ export interface Perfil {
   uf: string | null;
 }
 
+export type TipoVeiculo = "moto" | "carro" | "outro";
+
 export interface Veiculo {
   id: string;
+  tipo: TipoVeiculo;
   nome: string;
   placa: string | null;
   kmAtual: number | null;
+  /** Litros. Opcional; usado para estimar a autonomia. */
+  capacidadeTanque: number | null;
   fotoPath: string | null;
 }
 

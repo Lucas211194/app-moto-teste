@@ -17,7 +17,10 @@ export function FormCadastro() {
         <p className="text-caption text-ink-muted">
           Não chegou? Confira o spam. O link vale por 24 horas.
         </p>
-        <Link href="/login" className="text-center text-body font-semibold text-accent">
+        <Link
+          href="/login"
+          className="inline-flex min-h-11 items-center justify-center px-1 text-center text-body font-semibold text-accent"
+        >
           Voltar para o login
         </Link>
       </div>
@@ -66,7 +69,10 @@ export function FormCadastro() {
 
       <p className="text-center text-caption text-ink-muted">
         Já tem conta?{" "}
-        <Link href="/login" className="font-semibold text-accent">
+        <Link
+          href="/login"
+          className="inline-flex min-h-11 items-center justify-center px-1 font-semibold text-accent"
+        >
           Entrar
         </Link>
       </p>

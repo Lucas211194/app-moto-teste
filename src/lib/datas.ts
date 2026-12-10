@@ -36,3 +36,8 @@ export function somarDias(data: DataISO, dias: number): DataISO {
 export function diasEntre(de: DataISO, ate: DataISO): number {
   return Math.round((deISO(ate).getTime() - deISO(de).getTime()) / 86_400_000);
 }
+
+/** Data de hoje no fuso de Brasília (o servidor roda em UTC). */
+export function hojeNoBrasil(agora: Date = new Date()): DataISO {
+  return new Intl.DateTimeFormat("en-CA", { timeZone: "America/Sao_Paulo" }).format(agora);
+}

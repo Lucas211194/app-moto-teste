@@ -1,7 +1,7 @@
 import "server-only";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
-import { ROTA_ACEITE, ROTA_LOGIN } from "./rotas";
+import { ROTA_ACEITE, ROTA_BOAS_VINDAS, ROTA_LOGIN } from "./rotas";
 import { VERSAO_TERMOS } from "./validacao";
 
 export interface UsuarioAtual {
@@ -13,6 +13,7 @@ export interface UsuarioAtual {
 /**
  * Confere no servidor quem está logado (camada de acesso a dados).
  * Sem sessão → login. Sem aceite dos termos (ex.: primeiro acesso com Google) → tela de aceite.
+ * Sem nenhum veículo → boas-vindas (primeiro acesso).
  * Chame dentro de um <Suspense>, porque lê cookies da requisição.
  */
 export async function exigirUsuario(): Promise<UsuarioAtual> {
@@ -27,6 +28,9 @@ export async function exigirUsuario(): Promise<UsuarioAtual> {
     .maybeSingle();
 
   if (!perfil?.termos_aceitos_em) redirect(ROTA_ACEITE);
+
+  const { count } = await supabase.from("veiculos").select("id", { count: "exact", head: true });
+  if (!count) redirect(ROTA_BOAS_VINDAS);
 
   return { id: data.user.id, email: data.user.email ?? null, nome: perfil.nome ?? null };
 }

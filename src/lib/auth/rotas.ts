@@ -4,12 +4,13 @@ export const ROTA_LOGIN = "/login";
 export const ROTA_INICIAL = "/";
 export const ROTA_ACEITE = "/aceitar-termos";
 export const ROTA_NOVA_SENHA = "/nova-senha";
+export const ROTA_BOAS_VINDAS = "/boas-vindas";
 
 /** Telas para quem NÃO está logado. Quem já entrou é mandado para o início. */
 const SO_VISITANTES = ["/login", "/cadastro", "/esqueci-senha"];
 
 /** Rotas abertas a todos (com ou sem login). */
-const PUBLICAS = ["/auth", "/termos", "/privacidade", "/ui-kit"];
+const PUBLICAS = ["/auth", "/termos", "/privacidade", "/ui-kit", "/offline", "/ajustes"];
 
 function comecaCom(pathname: string, base: string) {
   return pathname === base || pathname.startsWith(`${base}/`);
