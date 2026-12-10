@@ -4,15 +4,18 @@ Passo a passo para rodar o app no seu computador e abrir no celular pela mesma r
 
 ## 1. Antes de tudo: banco de dados (uma vez só)
 
-No Supabase → **SQL Editor**, rode, **nesta ordem**, o conteúdo de cada arquivo de
-`supabase/migrations/` que ainda não rodou (as três primeiras já foram aplicadas):
+No Supabase → **SQL Editor**, rode **todos** os arquivos de `supabase/migrations/`,
+**nesta ordem** (cole o conteúdo de cada um e clique em Run):
 
-1. `20261210150000_fk_mesmo_dono.sql`
-2. `20261210160000_tipo_veiculo_perfil.sql`
-3. `20261210170000_capacidade_tanque.sql`
+1. `20261210120000_schema_inicial.sql`
+2. `20261210125000_permissoes_api.sql`
+3. `20261210130000_direitos_do_titular.sql`
+4. `20261210150000_fk_mesmo_dono.sql`
+5. `20261210160000_tipo_veiculo_perfil.sql`
+6. `20261210170000_capacidade_tanque.sql`
 
-Cada um deve terminar com "Success. No rows returned". Pode rodar de novo sem medo:
-eles foram escritos para não quebrar se já tiverem rodado.
+Cada um deve terminar com "Success. No rows returned". Para conferir se já rodaram,
+veja em **Table Editor** se existem as tabelas `veiculos` e `abastecimentos`.
 
 No Supabase → **Authentication → URL Configuration → Redirect URLs**, confira se existe
 `http://localhost:3000/**` (para o login com Google e os links de e-mail funcionarem).
