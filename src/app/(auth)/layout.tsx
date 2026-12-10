@@ -1,17 +1,12 @@
 import Link from "next/link";
+import { Logo } from "@/components/marca";
 
 /** Moldura das telas de conta: marca no topo, conteúdo centralizado, links legais no rodapé. */
 export default function AuthLayout({ children }: LayoutProps<"/">) {
   return (
     <div className="mx-auto flex min-h-dvh w-full max-w-md flex-col px-5 pt-[max(2rem,env(safe-area-inset-top))] pb-[max(1.5rem,env(safe-area-inset-bottom))]">
-      <header className="mb-8 flex items-center gap-2.5">
-        <span
-          aria-hidden
-          className="grid size-9 place-items-center rounded-control bg-primary text-sm font-bold text-primary-ink"
-        >
-          R
-        </span>
-        <span className="text-body font-semibold">Rodagem</span>
+      <header className="mb-8">
+        <Logo />
       </header>
 
       <main className="flex-1">{children}</main>
