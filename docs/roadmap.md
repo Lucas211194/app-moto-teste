@@ -50,6 +50,41 @@ Código:
 - [ ] Cadastrar mais veículos depois do primeiro (tela "Meus veículos")
 - [ ] Editar capacidade do tanque e dados do veículo
 
+## Próximas fases (tudo gratuito; OCR da nota fica de fora)
+
+### Fase A — Acessibilidade (PR #19)
+
+- [ ] Tela **Ajustes**: texto maior, alto contraste, cores para daltonismo, botões maiores, modo uma mão (direita/esquerda), menos animação, confirmar antes de excluir
+- [ ] Preferências guardadas só no aparelho (não vão para o servidor)
+- [ ] Status nunca só por cor: ícone + texto (em dia / perto / vencido, autonomia)
+- [ ] Alvos de toque de no mínimo 48 px no modo "botões maiores"; ações principais ao alcance do polegar
+- [ ] Link "pular para o conteúdo", foco visível, rótulos em todos os campos; verificação automática com axe
+
+### Fase B — Manutenção detalhada
+
+- [ ] Registrar manutenção: data, km, local (oficina), itens do plano feitos e itens livres, valor por item opcional
+- [ ] Anexar foto da nota fiscal (bucket privado, sem EXIF), só para guardar
+- [ ] Histórico com editar e excluir; relatório de revenda com os itens
+
+### Fase C — Custos do veículo
+
+- [ ] Outras despesas: seguro, IPVA, licenciamento, pedágio, lavagem, estacionamento, outros
+- [ ] Custo real por km (combustível + manutenção + despesas)
+- [ ] IPVA estimado: valor FIPE (API gratuita) × alíquota do estado, com aviso de estimativa e link oficial
+- [ ] Calendário de IPVA e licenciamento pelo estado de registro e final da placa; aviso no mês de vencimento
+- [ ] Exportar tudo em CSV (planilha)
+
+### Fase D — Planejador de viagem
+
+- [ ] Origem, até 4 paradas e destino (OpenRouteService, plano gratuito; endereços pelo Nominatim)
+- [ ] Distância, litros e tanques na ida e na volta, pela média real e capacidade do tanque
+- [ ] Onde abastecer (com reserva de 15–20%) e custo estimado pelo último preço pago
+
+### Fase E — Lembretes no celular
+
+- [ ] Notificações (Web Push) de revisão, IPVA e licenciamento, com opção de desligar
+- [ ] Envio agendado gratuito (Supabase Cron + Edge Function)
+
 ## Commit 6 — Abastecimentos e consumo
 
 - [x] Formulário: data, km, litros, valor total, tanque cheio, posto (PR #18)
