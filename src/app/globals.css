@@ -416,8 +416,8 @@ html:is([data-texto="grande"], [data-texto="muito-grande"])[data-alvos="grandes"
     min-width: calc(var(--item-dock) + 0.5rem);
   }
 }
-/* Celular bem estreito (até 359 px): tudo cabe sem sobrepor */
-@media (max-width: 22.4375rem) {
+/* Celular estreito (até 383 px): tudo cabe sem sobrepor, alvos continuam ≥ 44 px */
+@media (max-width: 23.9375rem) {
   .dock {
     padding-inline: max(0.5rem, env(safe-area-inset-left), env(safe-area-inset-right));
   }
@@ -454,7 +454,7 @@ html:is([data-texto="grande"], [data-texto="muito-grande"]) {
     padding-inline: 0.125rem;
     border-radius: 1.25rem;
     /* Encolhe só em telas bem estreitas, para os nomes não encostarem */
-    font-size: min(var(--text-caption), 3.7vw);
+    font-size: min(var(--text-caption), 3.3vw);
     letter-spacing: -0.01em;
     white-space: normal;
     overflow-wrap: anywhere;
