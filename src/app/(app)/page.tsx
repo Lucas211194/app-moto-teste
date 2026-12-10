@@ -52,10 +52,8 @@ async function Conteudo({ searchParams }: Pick<PageProps<"/">, "searchParams">) 
               {atual.kmAtual != null ? fmtKm(atual.kmAtual) : "Km não informado"}
             </p>
           </div>
-          {atual.placa && (
-            <Plate value={atual.placa} className="ml-auto hidden w-28 min-[380px]:inline-grid" />
-          )}
         </div>
+        {atual.placa && <Plate value={atual.placa} className="justify-self-start" />}
 
         {autonomia ? (
           <div className="grid gap-2">
