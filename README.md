@@ -21,7 +21,7 @@ Toda a lógica de cálculo fica em `src/lib/calculos` e tem testes.
 
 ## Plano de commits
 
-Cada commit tem uma issue no GitHub com a lista do que precisa estar pronto.
+O que cada commit precisa entregar está em [docs/roadmap.md](docs/roadmap.md).
 
 | #   | Commit                                                     | Situação |
 | --- | ---------------------------------------------------------- | -------- |

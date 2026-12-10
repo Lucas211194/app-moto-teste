@@ -1,0 +1,97 @@
+# Roadmap — o que cada commit precisa entregar
+
+Marque os itens conforme forem ficando prontos. Os números entre parênteses
+são os requisitos de [requisitos.md](requisitos.md).
+
+## Commit 4 — Autenticação: login, cadastro, esqueci a senha e Google (1, 2, 7, 8, 15, 36)
+
+Antes de codar (painel do Supabase — [supabase.md](supabase.md)):
+
+- [ ] Aplicar as 3 migrações em ordem
+- [ ] Site URL e Redirect URLs
+- [ ] Confirmação de e-mail ligada, senha mínima de 8 com letras e números
+- [ ] SMTP próprio (sem isso o e-mail só chega para membros do projeto)
+- [ ] Provedor Google com Client ID/Secret e callback `https://tpgkhjgnnyehumgyszbt.supabase.co/auth/v1/callback`
+
+Código:
+
+- [ ] Clientes do Supabase com `@supabase/ssr` (navegador e servidor), lendo `NEXT_PUBLIC_SUPABASE_URL` e `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`
+- [ ] Renovação da sessão e proteção de rotas (conferir no guia de autenticação do Next 16, em `node_modules/next/dist/docs`, se o arquivo é `proxy.ts`)
+- [ ] Tela de **login** (e-mail/senha + botão Google)
+- [ ] Tela de **cadastro** com caixa obrigatória "Li e aceito os Termos de Uso e a Política de Privacidade"; gravar `termos_aceitos_em` e `termos_versao`
+- [ ] Primeiro acesso com Google pede o mesmo aceite antes de entrar
+- [ ] **Esqueci minha senha** + tela de nova senha
+- [ ] Rota `/auth/callback` (troca do código por sessão)
+- [ ] Sair
+- [ ] Validação com Zod no servidor; mensagens de erro que não revelam se o e-mail existe
+- [ ] Teste de RLS: usuário A não lê nem altera dados do usuário B
+
+## Commit 5 — Primeiro acesso: perfil, cidade e cadastro da moto (8, 13, 15)
+
+- [ ] Fluxo de boas-vindas depois do primeiro login
+- [ ] Nome do perfil (pré-preenchido pelo Google, editável)
+- [ ] Botão "Usar minha localização": só pede permissão ao tocar; a rota `/api/localizacao` consulta o Nominatim com `NOMINATIM_USER_AGENT` e devolve só cidade/UF. **Coordenadas nunca gravadas nem logadas**
+- [ ] Rate limit na `/api/localizacao` (por usuário; o Nominatim permite no máximo 1 requisição por segundo)
+- [ ] Alternativa manual: digitar cidade e UF
+- [ ] Cadastro da moto: nome, placa opcional (formato antigo e Mercosul), km inicial
+- [ ] Criar o plano de manutenção padrão (`src/lib/plano-padrao.ts`) para a moto nova
+
+## Commit 6 — Abastecimentos e consumo
+
+- [ ] Formulário: data, km, litros, valor total, tanque cheio, posto
+- [ ] Preço por litro calculado pelo banco (coluna `preco_litro`)
+- [ ] Consumo (km/l) entre tanques cheios com `src/lib/calculos/consumo.ts`
+- [ ] Lista com editar e excluir (excluir já remove a leitura do hodômetro no banco)
+- [ ] Avisar se o km for menor que a última leitura
+- [ ] Validação com Zod no servidor
+
+## Commit 7 — Plano de manutenção e registro de manutenções
+
+- [ ] Tela do plano: itens com intervalo por km e/ou meses, marco fixo, última vez feito antes do app
+- [ ] Adicionar, editar, reordenar e remover itens
+- [ ] Registrar manutenção: data, km, descrição, valor, oficina e itens do plano feitos
+- [ ] Histórico de manutenções com editar e excluir
+- [ ] Validação com Zod no servidor
+
+## Commit 8 — Painel com próximas revisões e alertas
+
+- [ ] Km atual e data da última atualização
+- [ ] Próximos itens com status em dia / perto / vencido (`src/lib/calculos/revisao.ts`)
+- [ ] Resumo: gasto do mês, consumo médio, último abastecimento
+- [ ] Atalhos para registrar abastecimento, manutenção e leitura do hodômetro
+- [ ] Aviso de que os alertas são estimativas e não substituem o manual do fabricante
+
+## Commit 9 — Histórico por período
+
+- [ ] Filtros: mês, últimos 3/6/12 meses, ano, período personalizado
+- [ ] Totais: combustível, manutenção, km rodados (`hodometro-periodo`), consumo médio
+- [ ] Lista unificada de abastecimentos e manutenções no período
+- [ ] Datas tratadas como `AAAA-MM-DD` (sem erro de fuso)
+
+## Commit 10 — Fotos dos veículos
+
+- [ ] Upload para o bucket privado `fotos-veiculos` em `<user_id>/<veiculo_id>.webp`
+- [ ] Redimensionar e converter para WebP no navegador antes de enviar, removendo os metadados EXIF (que podem conter a localização)
+- [ ] Exibir com URL assinada de curta duração
+- [ ] Trocar e remover foto (apagando o arquivo antigo)
+
+## Commit 11 — Minha conta: exportar dados, excluir conta e páginas legais (11, 17, 18, 21, 26)
+
+- [ ] Preencher os colchetes de `privacidade.md` e `termos-de-uso.md` (nome, e-mail de contato, região, hospedagem)
+- [ ] Páginas `/privacidade` e `/termos`, com link no rodapé e no cadastro
+- [ ] **Exportar meus dados**: baixar um JSON com perfil, motos, leituras, abastecimentos, plano e manutenções
+- [ ] **Excluir minha conta**: confirmar digitando "EXCLUIR" → apagar a pasta `<user_id>/` do bucket → chamar `excluir_minha_conta()` → sair
+- [ ] Editar nome e cidade; trocar senha; trocar e-mail
+
+## Commit 12 — Deploy, backups e README final (4, 29, 31, 33, 38)
+
+- [ ] Deploy (Vercel ou Netlify) com as variáveis de ambiente; atualizar Site URL e Redirect URLs no Supabase e no Google
+- [ ] Conferir os cabeçalhos de segurança em produção (securityheaders.com)
+- [ ] Backup semanal: GitHub Actions + `pg_dump`, arquivo criptografado, string de conexão num GitHub Secret
+- [ ] Ligar no GitHub: Dependabot alerts, secret scanning, push protection e Private vulnerability reporting
+- [ ] Proteger a branch `main` exigindo o CI verde
+- [ ] Verificação em duas etapas no GitHub, no Supabase e na hospedagem
+- [ ] Rodar o Security Advisor do Supabase e zerar os avisos
+- [ ] Escolher a licença do código (`LICENSE`)
+- [ ] README completo: Supabase, Google OAuth e deploy
+- [ ] Nome definitivo do app e do repositório
