@@ -26,15 +26,15 @@ Código:
 - [x] Validação com Zod no servidor; mensagens de erro que não revelam se o e-mail existe
 - [x] Teste de RLS: usuário A não lê nem altera dados do usuário B (`supabase/tests/isolamento.sql`, roda no CI)
 
-## Commit 5 — Primeiro acesso: perfil, cidade e cadastro da moto (8, 13, 15)
+## Commit 5 — Primeiro acesso: perfil, cidade e cadastro do veículo (8, 13, 15)
 
-- [ ] Fluxo de boas-vindas depois do primeiro login
-- [ ] Nome do perfil (pré-preenchido pelo Google, editável)
-- [ ] Botão "Usar minha localização": só pede permissão ao tocar; a rota `/api/localizacao` consulta o Nominatim com `NOMINATIM_USER_AGENT` e devolve só cidade/UF. **Coordenadas nunca gravadas nem logadas**
-- [ ] Rate limit na `/api/localizacao` (por usuário; o Nominatim permite no máximo 1 requisição por segundo)
-- [ ] Alternativa manual: digitar cidade e UF
-- [ ] Cadastro da moto: nome, placa opcional (formato antigo e Mercosul), km inicial
-- [ ] Criar o plano de manutenção padrão (`src/lib/plano-padrao.ts`) para a moto nova
+- [x] Fluxo de boas-vindas depois do primeiro login
+- [x] Nome do perfil (pré-preenchido pelo Google, editável)
+- [x] Botão "Detectar minha cidade": só pede permissão ao tocar; a rota `/api/localizacao` consulta o Nominatim com `NOMINATIM_USER_AGENT` e devolve só cidade/UF. **Coordenadas nunca gravadas nem logadas**
+- [x] Rate limit na `/api/localizacao` (por usuário; o Nominatim permite no máximo 1 requisição por segundo)
+- [x] Alternativa manual: digitar cidade e UF
+- [x] Cadastro do veículo (moto, carro ou outro): nome, placa opcional (formato antigo e Mercosul), km inicial
+- [x] Criar o plano de manutenção padrão (`src/lib/plano-padrao.ts`) conforme o tipo do veículo
 
 ## Commit 6 — Abastecimentos e consumo
 
