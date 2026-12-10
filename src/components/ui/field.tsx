@@ -2,7 +2,7 @@ import { forwardRef, useId } from "react";
 import { cn } from "@/lib/cn";
 
 const control =
-  "w-full rounded-control border border-line bg-surface px-3.5 text-body text-ink placeholder:text-ink-muted/70 " +
+  "w-full min-h-[var(--alvo-min)] rounded-control border border-line bg-surface px-3.5 text-body text-ink placeholder:text-ink-muted/70 " +
   "transition-[border-color,box-shadow] duration-150 focus:border-accent focus:ring-4 focus:ring-accent/15 focus:outline-none " +
   "aria-invalid:border-danger aria-invalid:ring-danger/15";
 

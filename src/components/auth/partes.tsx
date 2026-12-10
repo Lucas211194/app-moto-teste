@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useId } from "react";
 import { useFormStatus } from "react-dom";
-import { Button } from "@/components/ui";
+import { Button, IconeTom } from "@/components/ui";
 import { cn } from "@/lib/cn";
 
 /** Título e subtítulo das telas de conta. */
@@ -28,13 +28,17 @@ export function Aviso({
     <p
       role={tom === "erro" ? "alert" : "status"}
       className={cn(
-        "rounded-control px-3.5 py-3 text-caption",
+        "flex gap-2.5 rounded-control px-3.5 py-3 text-caption",
         tom === "erro" && "bg-danger-soft text-danger",
         tom === "sucesso" && "bg-success-soft text-success",
         tom === "info" && "bg-surface-2 text-ink",
       )}
     >
-      {children}
+      <IconeTom
+        tone={tom === "erro" ? "danger" : tom === "sucesso" ? "success" : "neutral"}
+        className="mt-0.5 size-4"
+      />
+      <span>{children}</span>
     </p>
   );
 }

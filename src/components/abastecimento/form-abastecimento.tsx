@@ -3,7 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useId, useState, useTransition } from "react";
 import { Aviso } from "@/components/auth/partes";
-import { Button, Input } from "@/components/ui";
+import { BarraAcao, Button, Input } from "@/components/ui";
 import { cn } from "@/lib/cn";
 import {
   lerNumero,
@@ -204,9 +204,11 @@ export function FormAbastecimento({ veiculo, postos, hoje, userId }: Props) {
       </div>
 
       {mensagem && <Aviso tom="erro">{mensagem}</Aviso>}
-      <Button type="submit" size="lg" variant="accent" loading={pendente}>
-        Salvar abastecimento
-      </Button>
+      <BarraAcao acimaDaNav>
+        <Button type="submit" size="lg" variant="accent" loading={pendente}>
+          Salvar abastecimento
+        </Button>
+      </BarraAcao>
     </form>
   );
 }

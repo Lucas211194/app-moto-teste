@@ -9,7 +9,9 @@ export default function AuthLayout({ children }: LayoutProps<"/">) {
         <Logo />
       </header>
 
-      <main className="flex-1">{children}</main>
+      <main id="conteudo" className="flex-1">
+        {children}
+      </main>
 
       <footer className="mt-10 flex justify-center gap-4 text-caption text-ink-muted">
         <Link href="/termos" className="underline-offset-4 hover:underline">
@@ -17,6 +19,9 @@ export default function AuthLayout({ children }: LayoutProps<"/">) {
         </Link>
         <Link href="/privacidade" className="underline-offset-4 hover:underline">
           Privacidade
+        </Link>
+        <Link href="/ajustes" className="underline-offset-4 hover:underline">
+          Ajustes de leitura
         </Link>
       </footer>
     </div>

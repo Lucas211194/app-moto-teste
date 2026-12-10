@@ -22,7 +22,7 @@ export default function AppLayout({ children }: LayoutProps<"/">) {
       <Suspense>
         <Fila />
       </Suspense>
-      {children}
+      <main id="conteudo">{children}</main>
       <NavInferior />
     </div>
   );
