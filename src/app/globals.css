@@ -161,6 +161,137 @@
   }
 }
 
+/* ───────────── Abertura animada (src/components/abertura/abertura.tsx) ─────────────
+   0,0–1,5 s  câmera dentro da estrada, faixa passando; vai se afastando até o "R"
+   1,35–1,8 s o nome "Rodagem" aparece embaixo
+   2,05–2,45 s tudo some e mostra o app
+   O zoom é feito por quadros-chave (escala exponencial), então o afastamento parece
+   uma câmera de verdade, sem "pulo" no começo. */
+.abertura {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: var(--bg);
+  animation: abertura-sai 0.4s ease-in 2.05s forwards;
+}
+.abertura[data-pulou] {
+  animation: abertura-sai 0.18s ease-out forwards;
+}
+html[data-abertura="pular"] .abertura,
+html[data-animacao="reduzida"] .abertura {
+  display: none;
+}
+.abertura-cena {
+  display: grid;
+  justify-items: center;
+  gap: 1.25rem;
+  /* um pouco acima do centro, onde o olho já está */
+  translate: 0 -4vh;
+}
+.abertura-r {
+  height: 8.5rem;
+  width: auto;
+  overflow: visible;
+  shape-rendering: geometricPrecision;
+}
+.abertura-camera {
+  transform-box: view-box;
+  transform-origin: 0 0;
+  animation: abertura-camera 1.5s linear both;
+}
+.abertura-asfalto {
+  stroke: #885737;
+  stroke-width: 40;
+  stroke-linejoin: round;
+}
+.abertura-faixa {
+  stroke: #fff;
+  stroke-width: 3.5;
+  stroke-linecap: round;
+  stroke-dasharray: 10 8;
+  animation: abertura-faixa 1.6s cubic-bezier(0.2, 0.6, 0.3, 1) both;
+}
+.abertura-nome {
+  font-size: 2rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  animation: abertura-nome 0.45s cubic-bezier(0.2, 0.7, 0.3, 1) 1.35s both;
+}
+@keyframes abertura-camera {
+  0% {
+    transform: translate(-1192.5px, -2573px) scale(18);
+  }
+  10% {
+    transform: translate(-1090.5px, -2363px) scale(16.601);
+  }
+  20% {
+    transform: translate(-853.6px, -1870.9px) scale(13.327);
+  }
+  30% {
+    transform: translate(-592.5px, -1314.4px) scale(9.641);
+  }
+  40% {
+    transform: translate(-376.8px, -838.1px) scale(6.508);
+  }
+  50% {
+    transform: translate(-224.6px, -492.1px) scale(4.243);
+  }
+  60% {
+    transform: translate(-125.8px, -266.4px) scale(2.766);
+  }
+  70% {
+    transform: translate(-64.1px, -129.7px) scale(1.867);
+  }
+  80% {
+    transform: translate(-26.9px, -52px) scale(1.351);
+  }
+  90% {
+    transform: translate(-6.6px, -12.4px) scale(1.084);
+  }
+  100% {
+    transform: translate(0px, 0px) scale(1);
+  }
+}
+/* A faixa corre para baixo (como quem dirige para frente) e para no desenho do logo */
+@keyframes abertura-faixa {
+  from {
+    stroke-dashoffset: 0;
+  }
+  to {
+    stroke-dashoffset: 180;
+  }
+}
+@keyframes abertura-nome {
+  from {
+    opacity: 0;
+    translate: 0 0.75rem;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+@keyframes abertura-sai {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .abertura {
+    display: none;
+  }
+}
+@media print {
+  .abertura {
+    display: none;
+  }
+}
+
 /* ───────────── Acessibilidade (Ajustes; atributos data-* no <html>) ───────────── */
 
 /* Tamanho do texto: tudo é medido em rem, então espaços e botões crescem junto */
