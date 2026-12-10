@@ -54,11 +54,11 @@ Código:
 
 ### Fase A — Acessibilidade (PR #19)
 
-- [ ] Tela **Ajustes**: texto maior, alto contraste, cores para daltonismo, botões maiores, modo uma mão (direita/esquerda), menos animação, confirmar antes de excluir
-- [ ] Preferências guardadas só no aparelho (não vão para o servidor)
-- [ ] Status nunca só por cor: ícone + texto (em dia / perto / vencido, autonomia)
-- [ ] Alvos de toque de no mínimo 48 px no modo "botões maiores"; ações principais ao alcance do polegar
-- [ ] Link "pular para o conteúdo", foco visível, rótulos em todos os campos; verificação automática com axe
+- [x] Tela **Ajustes**: texto maior, alto contraste, cores para daltonismo, botões maiores, modo uma mão (direita/esquerda), menos animação, confirmar antes de excluir
+- [x] Preferências guardadas só no aparelho (não vão para o servidor)
+- [x] Status nunca só por cor: ícone + texto (em dia / perto / vencido, autonomia)
+- [x] Alvos de toque de no mínimo 48 px no modo "botões maiores"; ações principais ao alcance do polegar
+- [x] Link "pular para o conteúdo", foco visível, rótulos em todos os campos; verificação automática com axe
 
 ### Fase B — Manutenção detalhada
 

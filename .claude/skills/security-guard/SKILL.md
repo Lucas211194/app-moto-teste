@@ -49,6 +49,16 @@ Checklist obrigatório. Se uma regra não puder ser cumprida, pare e avise o usu
 - Fotos: converter para WebP no navegador removendo EXIF (GPS) antes do upload.
 - Dado pessoal novo → atualizar `docs/privacidade.md`, a exportação de dados e a exclusão de conta.
 
+## 6. Acessibilidade (toda tela nova)
+
+- Cor nunca é a única pista: status com `StatusTag`/`IconeTom` (ícone + texto); avisos com `Aviso`.
+- Botões via `Button`/`estiloBotao` e campos via `Input`/`Select` (respeitam `--alvo-min`); nada de alvo menor que 44 px.
+- Medidas em rem (o Ajuste de texto escala tudo); sem `px` fixo em fonte.
+- Formulário longo: ação principal dentro de `BarraAcao` (perto do polegar).
+- Toda página com `<main id="conteudo">`; todo campo com rótulo visível; ícone sozinho precisa de `aria-label`.
+- Preferências de acessibilidade ficam só no aparelho (`src/lib/acessibilidade`), nunca no servidor.
+- Antes de abrir PR: axe (wcag2a/aa, wcag21aa, wcag22aa) sem violações, claro e escuro, com e sem Ajustes.
+
 ## Antes de concluir
 
 `npm run check` + `npm run build` verdes, `git grep -nE "sb_secret|service_role|console\.log"` vazio em `src/`.
