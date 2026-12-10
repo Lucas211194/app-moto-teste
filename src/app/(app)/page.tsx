@@ -4,8 +4,10 @@ import { IconeVeiculo } from "@/components/app/seletor-veiculo";
 import { Aviso } from "@/components/auth/partes";
 import { BotaoSair } from "@/components/pwa/botao-sair";
 import { Card, EmptyState, Plate, Progress, Skeleton, Stat, estiloBotao } from "@/components/ui";
-import { calcularConsumo, estimarAutonomia } from "@/lib/calculos";
+import { calcularConsumo, estimarAutonomia, situacaoItem } from "@/lib/calculos";
+import { hojeNoBrasil } from "@/lib/datas";
 import { fmtData, fmtKm, fmtKml, fmtLitros, fmtReais } from "@/lib/formato";
+import { itensDoPlano, manutencoesDoVeiculo } from "@/lib/manutencoes/dados";
 import { abastecimentosDoVeiculo, contextoVeiculo } from "@/lib/veiculos/dados";
 
 /** Início: o veículo atual, autonomia, consumo e últimos abastecimentos. */
@@ -24,7 +26,15 @@ async function Conteudo({ searchParams }: Pick<PageProps<"/">, "searchParams">) 
   ]);
   if (!atual) return null;
 
-  const abastecimentos = await abastecimentosDoVeiculo(supabase, atual.id);
+  const [abastecimentos, itens, manutencoes] = await Promise.all([
+    abastecimentosDoVeiculo(supabase, atual.id),
+    itensDoPlano(supabase, atual.id),
+    manutencoesDoVeiculo(supabase, atual.id),
+  ]);
+  const hoje = hojeNoBrasil();
+  const situacoes = itens.map((i) => situacaoItem(i, manutencoes, atual.kmAtual, hoje).status);
+  const vencidos = situacoes.filter((s) => s === "vencido").length;
+  const emBreve = situacoes.filter((s) => s === "em-breve").length;
   const { media } = calcularConsumo(abastecimentos);
   const autonomia = estimarAutonomia(abastecimentos, atual.kmAtual, atual.capacidadeTanque);
   const primeiroNome = usuario.nome?.split(" ")[0];
@@ -41,6 +51,20 @@ async function Conteudo({ searchParams }: Pick<PageProps<"/">, "searchParams">) 
         <Aviso tom="info">
           Sem sinal agora: o abastecimento ficou guardado no aparelho e será enviado sozinho.
         </Aviso>
+      )}
+
+      {(vencidos > 0 || emBreve > 0) && (
+        <Link
+          href="/manutencao"
+          className="block rounded-card focus-visible:ring-4 focus-visible:ring-accent/30 focus-visible:outline-none"
+        >
+          <Aviso tom={vencidos > 0 ? "erro" : "info"}>
+            {vencidos > 0
+              ? `${vencidos === 1 ? "1 manutenção vencida" : `${vencidos} manutenções vencidas`}`
+              : `${emBreve === 1 ? "1 manutenção" : `${emBreve} manutenções`} perto de vencer`}
+            {vencidos > 0 && emBreve > 0 ? ` e ${emBreve} perto de vencer` : ""}. Toque para ver.
+          </Aviso>
+        </Link>
       )}
 
       <Card className="grid gap-5">
@@ -91,7 +115,15 @@ async function Conteudo({ searchParams }: Pick<PageProps<"/">, "searchParams">) 
       </Card>
 
       <section className="grid gap-2">
-        <h2 className="text-body font-semibold">Últimos abastecimentos</h2>
+        <div className="flex items-baseline justify-between gap-3">
+          <h2 className="text-body font-semibold">Últimos abastecimentos</h2>
+          <Link
+            href="/relatorio"
+            className="inline-flex min-h-[var(--alvo-min)] items-center text-caption font-semibold text-accent underline-offset-4 hover:underline"
+          >
+            Histórico completo
+          </Link>
+        </div>
         {abastecimentos.length === 0 ? (
           <EmptyState
             title="Nenhum abastecimento ainda"

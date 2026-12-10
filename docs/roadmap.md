@@ -7,7 +7,7 @@ são os requisitos de [requisitos.md](requisitos.md).
 
 Antes de codar (painel do Supabase — [supabase.md](supabase.md)):
 
-- [ ] Aplicar as 3 migrações em ordem
+- [x] Aplicar as migrações em ordem (6, banco minha-moto)
 - [ ] Site URL e Redirect URLs
 - [ ] Confirmação de e-mail ligada, senha mínima de 8 com letras e números
 - [x] SMTP próprio (sem isso o e-mail só chega para membros do projeto)
@@ -62,7 +62,7 @@ Código:
 
 ### Fase B — Manutenção detalhada
 
-- [ ] Registrar manutenção: data, km, local (oficina), itens do plano feitos e itens livres, valor por item opcional
+- [x] Registrar manutenção: data, km, oficina, itens do plano feitos, outros serviços e valor total (valor por item fica para depois)
 - [ ] Anexar foto da nota fiscal (bucket privado, sem EXIF), só para guardar
 - [ ] Histórico com editar e excluir; relatório de revenda com os itens
 
@@ -76,9 +76,9 @@ Código:
 
 ### Fase D — Planejador de viagem
 
-- [ ] Origem, até 4 paradas e destino (OpenRouteService, plano gratuito; endereços pelo Nominatim)
-- [ ] Distância, litros e tanques na ida e na volta, pela média real e capacidade do tanque
-- [ ] Onde abastecer (com reserva de 15–20%) e custo estimado pelo último preço pago
+- [x] Origem, até 4 paradas e destino (lugares pelo Nominatim, distância pelo OSRM; sem chave). Km à mão se o serviço falhar
+- [x] Distância, litros e tanques na ida e na volta, pela média real e capacidade do tanque
+- [x] Onde abastecer (reserva de 15%) e custo estimado pelo último preço pago
 
 ### Fase E — Lembretes no celular
 
@@ -98,14 +98,14 @@ Código:
 
 - [ ] Tela do plano: itens com intervalo por km e/ou meses, marco fixo, última vez feito antes do app
 - [ ] Adicionar, editar, reordenar e remover itens
-- [ ] Registrar manutenção: data, km, descrição, valor, oficina e itens do plano feitos
+- [x] Registrar manutenção: data, km, descrição, valor, oficina e itens do plano feitos
 - [ ] Histórico de manutenções com editar e excluir
-- [ ] Validação com Zod no servidor
+- [x] Validação com Zod no servidor
 
 ## Commit 8 — Painel com próximas revisões e alertas
 
 - [ ] Km atual e data da última atualização
-- [ ] Próximos itens com status em dia / perto / vencido (`src/lib/calculos/revisao.ts`)
+- [x] Próximos itens com status em dia / perto / vencido (`src/lib/calculos/revisao.ts`)
 - [ ] Resumo: gasto do mês, consumo médio, último abastecimento
 - [ ] Atalhos para registrar abastecimento, manutenção e leitura do hodômetro
 - [ ] Aviso de que os alertas são estimativas e não substituem o manual do fabricante
