@@ -37,6 +37,15 @@ export const placaSchema = z
   )
   .transform((v) => (v === "" ? null : v));
 
+/** Litros, opcional. Aceita vírgula: "13,5". Espelha o check do banco (0 < x ≤ 500). */
+export const capacidadeTanqueSchema = z
+  .string()
+  .trim()
+  .transform((v) => v.replace(",", "."))
+  .refine((v) => v === "" || /^\d{1,3}(\.\d{1,2})?$/.test(v), "Use só números, ex.: 13,5.")
+  .transform((v) => (v === "" ? null : Number(v)))
+  .refine((n) => n === null || (n > 0 && n <= 500), "Confira a capacidade (entre 1 e 500 litros).");
+
 export const veiculoSchema = z.strictObject({
   tipo: z.enum(["moto", "carro", "outro"], { error: "Escolha o tipo do veículo." }),
   nome: z
@@ -51,4 +60,5 @@ export const veiculoSchema = z.strictObject({
     .refine((v) => /^\d{1,7}$/.test(v), "Informe o km só com números.")
     .transform(Number)
     .refine((n) => n <= 2_000_000, "Km alto demais. Confira o número."),
+  capacidadeTanque: capacidadeTanqueSchema.default(null),
 });

@@ -43,15 +43,17 @@ export async function criarPrimeiroVeiculo(
   _: EstadoEtapa,
   formData: FormData,
 ): Promise<EstadoEtapa> {
-  const r = veiculoSchema.safeParse(dadosDoForm(formData, ["tipo", "nome", "placa", "km"]));
+  const r = veiculoSchema.safeParse(
+    dadosDoForm(formData, ["tipo", "nome", "placa", "km", "capacidadeTanque"]),
+  );
   if (!r.success) return { erros: errosPorCampo(r.error) };
 
   const { supabase } = await usuarioLogado();
-  const { tipo, nome, placa, km } = r.data;
+  const { tipo, nome, placa, km, capacidadeTanque } = r.data;
 
   const { data: veiculo, error } = await supabase
     .from("veiculos")
-    .insert({ tipo, nome, placa })
+    .insert({ tipo, nome, placa, capacidade_tanque: capacidadeTanque })
     .select("id")
     .single();
   if (error || !veiculo) return { mensagem: ERRO_GENERICO };

@@ -309,6 +309,17 @@ function EtapaVeiculo({ aoVoltar }: { aoVoltar: () => void }) {
         error={estado.erros?.km}
       />
 
+      <Input
+        label="Capacidade do tanque (opcional)"
+        name="capacidadeTanque"
+        inputMode="decimal"
+        autoComplete="off"
+        placeholder={tipo === "carro" ? "Ex.: 44" : "Ex.: 13"}
+        suffix="litros"
+        hint="Com ela, o app estima quantos km ainda dá para rodar."
+        error={estado.erros?.capacidadeTanque}
+      />
+
       <p className="text-caption text-ink-muted">
         Vamos criar um plano de manutenção básico para este tipo de veículo. Os intervalos são uma
         estimativa e não substituem o manual do fabricante: você ajusta tudo depois.

@@ -44,7 +44,16 @@ describe("veiculoSchema", () => {
       nome: "Onix prata",
       placa: "ABC1D23",
       km: 12345,
+      capacidadeTanque: null,
     });
+  });
+
+  it("capacidade do tanque aceita vírgula e recusa absurdos", () => {
+    const ok = veiculoSchema.safeParse({ ...base, capacidadeTanque: "13,5" });
+    expect(ok.success && ok.data.capacidadeTanque).toBe(13.5);
+    expect(veiculoSchema.safeParse({ ...base, capacidadeTanque: "0" }).success).toBe(false);
+    expect(veiculoSchema.safeParse({ ...base, capacidadeTanque: "900" }).success).toBe(false);
+    expect(veiculoSchema.safeParse({ ...base, capacidadeTanque: "abc" }).success).toBe(false);
   });
 
   it("placa é opcional", () => {
