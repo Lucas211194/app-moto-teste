@@ -45,7 +45,7 @@ export function NavInferior() {
                 href={item.href}
                 aria-current={ativo ? "page" : undefined}
                 className={cn(
-                  "flex min-h-[var(--alvo-min)] flex-col items-center justify-center gap-1 py-2.5 text-caption font-semibold",
+                  "flex h-[var(--altura-nav)] flex-col items-center justify-center gap-1 px-1 text-center text-caption leading-tight font-semibold",
                   ativo ? "text-accent" : "text-ink-muted",
                 )}
               >

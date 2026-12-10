@@ -174,9 +174,18 @@ html[data-texto="muito-grande"] {
 /* Área mínima de toque; "grandes" garante 48 px e mais espaço entre itens */
 :root {
   --alvo-min: 2.75rem;
+  /* Altura da barra do rodapé (sem a área segura do iPhone). Usada pela barra,
+     pelo respiro do conteúdo e pelo botão fixo, para nada ficar escondido atrás dela. */
+  --altura-nav: 4.5rem;
 }
 html[data-alvos="grandes"] {
   --alvo-min: 3.25rem;
+  --altura-nav: 5rem;
+}
+
+/* Respiro no fim das telas com a barra do rodapé: barra + área segura + folga */
+@utility pb-nav {
+  padding-bottom: calc(var(--altura-nav) + env(safe-area-inset-bottom) + 1.5rem);
 }
 
 /* Alto contraste (html:root vence o seletor do tema escuro) */
