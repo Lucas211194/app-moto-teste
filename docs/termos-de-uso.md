@@ -1,4 +1,4 @@
-# Termos de Uso — Minha Moto
+# Termos de Uso — Rodagem
 
 > **Rascunho.** Revise os trechos entre colchetes antes de publicar. Este texto
 > não substitui a orientação de um advogado.
@@ -7,7 +7,7 @@
 
 ## 1. O que é o serviço
 
-O Minha Moto é um app gratuito para registrar abastecimentos, manutenções e revisões
+O Rodagem é um app gratuito para registrar abastecimentos, manutenções e revisões
 de veículos. Ele é mantido por [nome completo], pessoa física (contato: [e-mail de contato]).
 Ao criar uma conta, você concorda com estes termos e com a
 [Política de Privacidade](privacidade.md).
@@ -34,7 +34,7 @@ Contas que fizerem isso podem ser suspensas.
 
 Consumo, próximas revisões e alertas são calculados a partir do que **você** registra.
 Eles ajudam a organizar a manutenção, mas não substituem o manual do fabricante nem
-a avaliação de um mecânico. Siga sempre o plano de manutenção oficial da sua moto.
+a avaliação de um mecânico. Siga sempre o plano de manutenção oficial do fabricante do seu veículo.
 
 ## 6. Disponibilidade
 

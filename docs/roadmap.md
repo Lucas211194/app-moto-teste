@@ -10,40 +10,89 @@ Antes de codar (painel do Supabase — [supabase.md](supabase.md)):
 - [ ] Aplicar as 3 migrações em ordem
 - [ ] Site URL e Redirect URLs
 - [ ] Confirmação de e-mail ligada, senha mínima de 8 com letras e números
-- [ ] SMTP próprio (sem isso o e-mail só chega para membros do projeto)
-- [ ] Provedor Google com Client ID/Secret e callback `https://tpgkhjgnnyehumgyszbt.supabase.co/auth/v1/callback`
+- [x] SMTP próprio (sem isso o e-mail só chega para membros do projeto)
+- [x] Provedor Google com Client ID/Secret e callback `https://tpgkhjgnnyehumgyszbt.supabase.co/auth/v1/callback`
 
 Código:
 
-- [ ] Clientes do Supabase com `@supabase/ssr` (navegador e servidor), lendo `NEXT_PUBLIC_SUPABASE_URL` e `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`
-- [ ] Renovação da sessão e proteção de rotas (conferir no guia de autenticação do Next 16, em `node_modules/next/dist/docs`, se o arquivo é `proxy.ts`)
-- [ ] Tela de **login** (e-mail/senha + botão Google)
-- [ ] Tela de **cadastro** com caixa obrigatória "Li e aceito os Termos de Uso e a Política de Privacidade"; gravar `termos_aceitos_em` e `termos_versao`
-- [ ] Primeiro acesso com Google pede o mesmo aceite antes de entrar
-- [ ] **Esqueci minha senha** + tela de nova senha
-- [ ] Rota `/auth/callback` (troca do código por sessão)
-- [ ] Sair
-- [ ] Validação com Zod no servidor; mensagens de erro que não revelam se o e-mail existe
-- [ ] Teste de RLS: usuário A não lê nem altera dados do usuário B
+- [x] Clientes do Supabase com `@supabase/ssr` (navegador e servidor), lendo `NEXT_PUBLIC_SUPABASE_URL` e `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`
+- [x] Renovação da sessão e proteção de rotas (conferir no guia de autenticação do Next 16, em `node_modules/next/dist/docs`, se o arquivo é `proxy.ts`)
+- [x] Tela de **login** (e-mail/senha + botão Google)
+- [x] Tela de **cadastro** com caixa obrigatória "Li e aceito os Termos de Uso e a Política de Privacidade"; gravar `termos_aceitos_em` e `termos_versao`
+- [x] Primeiro acesso com Google pede o mesmo aceite antes de entrar
+- [x] **Esqueci minha senha** + tela de nova senha
+- [x] Rota `/auth/callback` (troca do código por sessão)
+- [x] Sair
+- [x] Validação com Zod no servidor; mensagens de erro que não revelam se o e-mail existe
+- [x] Teste de RLS: usuário A não lê nem altera dados do usuário B (`supabase/tests/isolamento.sql`, roda no CI)
 
-## Commit 5 — Primeiro acesso: perfil, cidade e cadastro da moto (8, 13, 15)
+## Commit 5 — Primeiro acesso: perfil, cidade e cadastro do veículo (8, 13, 15)
 
-- [ ] Fluxo de boas-vindas depois do primeiro login
-- [ ] Nome do perfil (pré-preenchido pelo Google, editável)
-- [ ] Botão "Usar minha localização": só pede permissão ao tocar; a rota `/api/localizacao` consulta o Nominatim com `NOMINATIM_USER_AGENT` e devolve só cidade/UF. **Coordenadas nunca gravadas nem logadas**
-- [ ] Rate limit na `/api/localizacao` (por usuário; o Nominatim permite no máximo 1 requisição por segundo)
-- [ ] Alternativa manual: digitar cidade e UF
-- [ ] Cadastro da moto: nome, placa opcional (formato antigo e Mercosul), km inicial
-- [ ] Criar o plano de manutenção padrão (`src/lib/plano-padrao.ts`) para a moto nova
+- [x] Fluxo de boas-vindas depois do primeiro login
+- [x] Nome do perfil (pré-preenchido pelo Google, editável)
+- [x] Botão "Detectar minha cidade": só pede permissão ao tocar; a rota `/api/localizacao` consulta o Nominatim com `NOMINATIM_USER_AGENT` e devolve só cidade/UF. **Coordenadas nunca gravadas nem logadas**
+- [x] Rate limit na `/api/localizacao` (por usuário; o Nominatim permite no máximo 1 requisição por segundo)
+- [x] Alternativa manual: digitar cidade e UF
+- [x] Cadastro do veículo (moto, carro ou outro): nome, placa opcional (formato antigo e Mercosul), km inicial
+- [x] Criar o plano de manutenção padrão (`src/lib/plano-padrao.ts`) conforme o tipo do veículo
+
+## Melhorias v1 — multi-veículo, abastecimento inteligente, PWA e relatório (PR #18)
+
+- [x] `/ui-kit` responde 404 fora do `npm run dev`
+- [x] Veículo com `tipo` (moto, carro, outro) e `capacidade_tanque` opcional (migrações `20261210160000` e `20261210170000`)
+- [x] Planos padrão distintos: moto (corrente, pneus, freios…) e carro (rodízio, alinhamento e balanceamento, correia…)
+- [x] Autonomia restante estimada (`src/lib/calculos/autonomia.ts`): capacidade, km desde o último tanque cheio e média
+- [x] Seletor de veículo no cabeçalho (cookie httpOnly; a troca confere o dono no banco)
+- [x] Abastecimento: preencha dois entre litros, valor total e preço por litro e o terceiro é calculado; postos recentes como sugestão
+- [x] PWA instalável: manifest com tema `#2E3236`, ícones normais e maskable, service worker leve, página `/offline`
+- [x] Sem sinal no posto: abastecimento vai para a fila no IndexedDB e é enviado sozinho quando a conexão volta (sem duplicar)
+- [x] Relatório de manutenção (`/relatorio`) pronto para "Salvar como PDF", para mostrar na revenda
+- [ ] Cadastrar mais veículos depois do primeiro (tela "Meus veículos")
+- [ ] Editar capacidade do tanque e dados do veículo
+
+## Próximas fases (tudo gratuito; OCR da nota fica de fora)
+
+### Fase A — Acessibilidade (PR #19)
+
+- [x] Tela **Ajustes**: texto maior, alto contraste, cores para daltonismo, botões maiores, modo uma mão (direita/esquerda), menos animação, confirmar antes de excluir
+- [x] Preferências guardadas só no aparelho (não vão para o servidor)
+- [x] Status nunca só por cor: ícone + texto (em dia / perto / vencido, autonomia)
+- [x] Alvos de toque de no mínimo 48 px no modo "botões maiores"; ações principais ao alcance do polegar
+- [x] Link "pular para o conteúdo", foco visível, rótulos em todos os campos; verificação automática com axe
+
+### Fase B — Manutenção detalhada
+
+- [ ] Registrar manutenção: data, km, local (oficina), itens do plano feitos e itens livres, valor por item opcional
+- [ ] Anexar foto da nota fiscal (bucket privado, sem EXIF), só para guardar
+- [ ] Histórico com editar e excluir; relatório de revenda com os itens
+
+### Fase C — Custos do veículo
+
+- [ ] Outras despesas: seguro, IPVA, licenciamento, pedágio, lavagem, estacionamento, outros
+- [ ] Custo real por km (combustível + manutenção + despesas)
+- [ ] IPVA estimado: valor FIPE (API gratuita) × alíquota do estado, com aviso de estimativa e link oficial
+- [ ] Calendário de IPVA e licenciamento pelo estado de registro e final da placa; aviso no mês de vencimento
+- [ ] Exportar tudo em CSV (planilha)
+
+### Fase D — Planejador de viagem
+
+- [ ] Origem, até 4 paradas e destino (OpenRouteService, plano gratuito; endereços pelo Nominatim)
+- [ ] Distância, litros e tanques na ida e na volta, pela média real e capacidade do tanque
+- [ ] Onde abastecer (com reserva de 15–20%) e custo estimado pelo último preço pago
+
+### Fase E — Lembretes no celular
+
+- [ ] Notificações (Web Push) de revisão, IPVA e licenciamento, com opção de desligar
+- [ ] Envio agendado gratuito (Supabase Cron + Edge Function)
 
 ## Commit 6 — Abastecimentos e consumo
 
-- [ ] Formulário: data, km, litros, valor total, tanque cheio, posto
-- [ ] Preço por litro calculado pelo banco (coluna `preco_litro`)
-- [ ] Consumo (km/l) entre tanques cheios com `src/lib/calculos/consumo.ts`
+- [x] Formulário: data, km, litros, valor total, tanque cheio, posto (PR #18)
+- [x] Preço por litro calculado pelo banco (coluna `preco_litro`)
+- [x] Consumo (km/l) entre tanques cheios com `src/lib/calculos/consumo.ts`
 - [ ] Lista com editar e excluir (excluir já remove a leitura do hodômetro no banco)
-- [ ] Avisar se o km for menor que a última leitura
-- [ ] Validação com Zod no servidor
+- [x] Avisar se o km for menor que a última leitura
+- [x] Validação com Zod no servidor
 
 ## Commit 7 — Plano de manutenção e registro de manutenções
 
@@ -94,4 +143,4 @@ Código:
 - [ ] Rodar o Security Advisor do Supabase e zerar os avisos
 - [ ] Escolher a licença do código (`LICENSE`)
 - [ ] README completo: Supabase, Google OAuth e deploy
-- [ ] Nome definitivo do app e do repositório
+- [ ] Nome definitivo do app e do repositório (app: **Rodagem**; falta renomear o repositório)

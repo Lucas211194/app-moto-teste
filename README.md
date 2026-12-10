@@ -1,8 +1,8 @@
-# Minha Moto (app-moto-teste)
+# Rodagem (app-moto-teste)
 
-Controle de abastecimentos, manutenção e revisões da moto. Mobile-first, gratuito e sem anúncios.
+Controle de abastecimentos, manutenção e revisões dos seus veículos (moto, carro e outros). Mobile-first, gratuito e sem anúncios.
 
-> Nome provisório. O README completo (passo a passo do Supabase, Google OAuth e deploy) entra no último commit da primeira versão.
+> O README completo (passo a passo do Supabase, Google OAuth e deploy) entra no último commit da primeira versão.
 
 ## O que o app faz
 
@@ -29,7 +29,7 @@ O que cada commit precisa entregar está em [docs/roadmap.md](docs/roadmap.md).
 | 2   | Sistema de design e componentes de UI                      | ✅       |
 | 3   | Schema do banco com RLS, tipos e regras de cálculo         | ✅       |
 | —   | Fundação: segurança, privacidade, CI e documentação        | ✅       |
-| 4   | Autenticação: login, cadastro, esqueci a senha, Google     | ⏳       |
+| 4   | Autenticação: login, cadastro, esqueci a senha, Google     | 🔍 PR    |
 | 5   | Primeiro acesso: perfil, cidade e cadastro da moto         | ⏳       |
 | 6   | Abastecimentos e consumo                                   | ⏳       |
 | 7   | Plano de manutenção e registro de manutenções              | ⏳       |
