@@ -36,14 +36,63 @@ Código:
 - [x] Cadastro do veículo (moto, carro ou outro): nome, placa opcional (formato antigo e Mercosul), km inicial
 - [x] Criar o plano de manutenção padrão (`src/lib/plano-padrao.ts`) conforme o tipo do veículo
 
+## Melhorias v1 — multi-veículo, abastecimento inteligente, PWA e relatório (PR #18)
+
+- [x] `/ui-kit` responde 404 fora do `npm run dev`
+- [x] Veículo com `tipo` (moto, carro, outro) e `capacidade_tanque` opcional (migrações `20261210160000` e `20261210170000`)
+- [x] Planos padrão distintos: moto (corrente, pneus, freios…) e carro (rodízio, alinhamento e balanceamento, correia…)
+- [x] Autonomia restante estimada (`src/lib/calculos/autonomia.ts`): capacidade, km desde o último tanque cheio e média
+- [x] Seletor de veículo no cabeçalho (cookie httpOnly; a troca confere o dono no banco)
+- [x] Abastecimento: preencha dois entre litros, valor total e preço por litro e o terceiro é calculado; postos recentes como sugestão
+- [x] PWA instalável: manifest com tema `#2E3236`, ícones normais e maskable, service worker leve, página `/offline`
+- [x] Sem sinal no posto: abastecimento vai para a fila no IndexedDB e é enviado sozinho quando a conexão volta (sem duplicar)
+- [x] Relatório de manutenção (`/relatorio`) pronto para "Salvar como PDF", para mostrar na revenda
+- [ ] Cadastrar mais veículos depois do primeiro (tela "Meus veículos")
+- [ ] Editar capacidade do tanque e dados do veículo
+
+## Próximas fases (tudo gratuito; OCR da nota fica de fora)
+
+### Fase A — Acessibilidade (PR #19)
+
+- [x] Tela **Ajustes**: texto maior, alto contraste, cores para daltonismo, botões maiores, modo uma mão (direita/esquerda), menos animação, confirmar antes de excluir
+- [x] Preferências guardadas só no aparelho (não vão para o servidor)
+- [x] Status nunca só por cor: ícone + texto (em dia / perto / vencido, autonomia)
+- [x] Alvos de toque de no mínimo 48 px no modo "botões maiores"; ações principais ao alcance do polegar
+- [x] Link "pular para o conteúdo", foco visível, rótulos em todos os campos; verificação automática com axe
+
+### Fase B — Manutenção detalhada
+
+- [ ] Registrar manutenção: data, km, local (oficina), itens do plano feitos e itens livres, valor por item opcional
+- [ ] Anexar foto da nota fiscal (bucket privado, sem EXIF), só para guardar
+- [ ] Histórico com editar e excluir; relatório de revenda com os itens
+
+### Fase C — Custos do veículo
+
+- [ ] Outras despesas: seguro, IPVA, licenciamento, pedágio, lavagem, estacionamento, outros
+- [ ] Custo real por km (combustível + manutenção + despesas)
+- [ ] IPVA estimado: valor FIPE (API gratuita) × alíquota do estado, com aviso de estimativa e link oficial
+- [ ] Calendário de IPVA e licenciamento pelo estado de registro e final da placa; aviso no mês de vencimento
+- [ ] Exportar tudo em CSV (planilha)
+
+### Fase D — Planejador de viagem
+
+- [ ] Origem, até 4 paradas e destino (OpenRouteService, plano gratuito; endereços pelo Nominatim)
+- [ ] Distância, litros e tanques na ida e na volta, pela média real e capacidade do tanque
+- [ ] Onde abastecer (com reserva de 15–20%) e custo estimado pelo último preço pago
+
+### Fase E — Lembretes no celular
+
+- [ ] Notificações (Web Push) de revisão, IPVA e licenciamento, com opção de desligar
+- [ ] Envio agendado gratuito (Supabase Cron + Edge Function)
+
 ## Commit 6 — Abastecimentos e consumo
 
-- [ ] Formulário: data, km, litros, valor total, tanque cheio, posto
-- [ ] Preço por litro calculado pelo banco (coluna `preco_litro`)
-- [ ] Consumo (km/l) entre tanques cheios com `src/lib/calculos/consumo.ts`
+- [x] Formulário: data, km, litros, valor total, tanque cheio, posto (PR #18)
+- [x] Preço por litro calculado pelo banco (coluna `preco_litro`)
+- [x] Consumo (km/l) entre tanques cheios com `src/lib/calculos/consumo.ts`
 - [ ] Lista com editar e excluir (excluir já remove a leitura do hodômetro no banco)
-- [ ] Avisar se o km for menor que a última leitura
-- [ ] Validação com Zod no servidor
+- [x] Avisar se o km for menor que a última leitura
+- [x] Validação com Zod no servidor
 
 ## Commit 7 — Plano de manutenção e registro de manutenções
 

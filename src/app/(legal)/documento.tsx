@@ -13,7 +13,7 @@ export async function Documento({ arquivo }: { arquivo: "termos-de-uso.md" | "pr
   "use cache";
   const texto = await readFile(path.join(process.cwd(), "docs", arquivo), "utf8");
   return (
-    <main className="mx-auto max-w-2xl px-5 py-10">
+    <main id="conteudo" className="mx-auto max-w-2xl px-5 py-10">
       <Link href="/" className="text-caption font-medium text-accent">
         ← Voltar
       </Link>

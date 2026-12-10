@@ -14,7 +14,10 @@ export function FormEsqueci() {
     return (
       <div className="grid gap-4">
         <Aviso tom="sucesso">{estado.mensagem}</Aviso>
-        <Link href="/login" className="text-center text-body font-semibold text-accent">
+        <Link
+          href="/login"
+          className="inline-flex min-h-11 items-center justify-center text-center text-body font-semibold text-accent"
+        >
           Voltar para o login
         </Link>
       </div>
@@ -35,7 +38,10 @@ export function FormEsqueci() {
       />
       {estado.mensagem && <Aviso tom="erro">{estado.mensagem}</Aviso>}
       <BotaoEnviar>Enviar link</BotaoEnviar>
-      <Link href="/login" className="text-center text-caption font-semibold text-accent">
+      <Link
+        href="/login"
+        className="inline-flex min-h-11 items-center justify-center text-center text-caption font-semibold text-accent"
+      >
         Voltar para o login
       </Link>
     </form>

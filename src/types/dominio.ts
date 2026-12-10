@@ -21,6 +21,8 @@ export interface Veiculo {
   nome: string;
   placa: string | null;
   kmAtual: number | null;
+  /** Litros. Opcional; usado para estimar a autonomia. */
+  capacidadeTanque: number | null;
   fotoPath: string | null;
 }
 
