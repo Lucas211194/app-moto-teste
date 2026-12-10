@@ -13,8 +13,11 @@ export interface Perfil {
   uf: string | null;
 }
 
+export type TipoVeiculo = "moto" | "carro" | "outro";
+
 export interface Veiculo {
   id: string;
+  tipo: TipoVeiculo;
   nome: string;
   placa: string | null;
   kmAtual: number | null;

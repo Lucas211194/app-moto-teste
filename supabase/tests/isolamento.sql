@@ -33,6 +33,7 @@ insert into resultado select 'item ligado à manutenção de B', count(*) = 0 fr
 insert into public.veiculos (nome, user_id) values ('falso', :'B');
 insert into resultado select 'linha com user_id de B', count(*) = 1 from public.veiculos;
 update public.veiculos set nome = 'invadido' where id = :'vb';
+update public.profiles set cidade = 'Invadida', uf = 'XX' where user_id = :'B';
 delete from public.veiculos where id = :'vb';
 \set ON_ERROR_STOP 1
 
@@ -40,6 +41,7 @@ delete from public.veiculos where id = :'vb';
 insert into public.abastecimentos (veiculo_id, data, km, litros) values (:'va', current_date, 1500, 10);
 
 reset role;
+insert into resultado select 'perfil de B intacto', count(*) = 1 from public.profiles where user_id = :'B' and cidade is null;
 insert into resultado select 'veículo de B intacto', count(*) = 1 from public.veiculos where user_id = :'B' and nome = 'moto da B';
 
 select caso, ok from resultado order by caso;
