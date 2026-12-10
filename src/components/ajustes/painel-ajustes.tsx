@@ -80,7 +80,7 @@ export function PainelAjustes() {
         <button
           type="button"
           onClick={() => (history.length > 1 ? router.back() : router.push("/"))}
-          className="justify-self-start text-caption font-semibold text-accent underline-offset-4 hover:underline"
+          className="inline-flex min-h-11 items-center justify-self-start text-caption font-semibold text-accent underline-offset-4 hover:underline"
         >
           ← Voltar
         </button>

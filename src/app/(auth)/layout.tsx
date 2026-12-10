@@ -13,14 +13,23 @@ export default function AuthLayout({ children }: LayoutProps<"/">) {
         {children}
       </main>
 
-      <footer className="mt-10 flex justify-center gap-4 text-caption text-ink-muted">
-        <Link href="/termos" className="underline-offset-4 hover:underline">
+      <footer className="mt-10 flex flex-wrap justify-center gap-x-4 text-caption text-ink-muted">
+        <Link
+          href="/termos"
+          className="inline-flex min-h-11 items-center underline-offset-4 hover:underline"
+        >
           Termos de Uso
         </Link>
-        <Link href="/privacidade" className="underline-offset-4 hover:underline">
+        <Link
+          href="/privacidade"
+          className="inline-flex min-h-11 items-center underline-offset-4 hover:underline"
+        >
           Privacidade
         </Link>
-        <Link href="/ajustes" className="underline-offset-4 hover:underline">
+        <Link
+          href="/ajustes"
+          className="inline-flex min-h-11 items-center underline-offset-4 hover:underline"
+        >
           Ajustes de leitura
         </Link>
       </footer>
