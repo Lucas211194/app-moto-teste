@@ -64,7 +64,10 @@ export function CaixaTermos({ erro }: { erro?: string }) {
   const id = useId();
   return (
     <div className="grid gap-1.5">
-      <label htmlFor={id} className="flex items-start gap-3 text-caption leading-snug">
+      <label
+        htmlFor={id}
+        className="flex min-h-11 items-start gap-3 py-1 text-caption leading-snug"
+      >
         <input
           id={id}
           name="termos"

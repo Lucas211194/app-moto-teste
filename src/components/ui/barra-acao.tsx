@@ -19,7 +19,7 @@ export function BarraAcao({
       className={cn(
         "sticky z-10 -mx-5 grid gap-2 bg-bg/95 px-5 pt-3 pb-3 backdrop-blur print:static",
         acimaDaNav
-          ? "bottom-[calc(4.25rem+env(safe-area-inset-bottom))]"
+          ? "bottom-[calc(var(--altura-nav)+env(safe-area-inset-bottom))]"
           : "bottom-0 pb-[max(0.75rem,env(safe-area-inset-bottom))]",
         className,
       )}

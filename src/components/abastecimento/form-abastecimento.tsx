@@ -92,13 +92,13 @@ export function FormAbastecimento({ veiculo, postos, hoje, userId }: Props) {
   }
 
   return (
-    <form onSubmit={salvar} className="grid gap-5" noValidate>
+    <form onSubmit={salvar} className="grid grid-cols-[minmax(0,1fr)] gap-5" noValidate>
       <div className="grid gap-1.5">
         <h1 className="text-display font-semibold tracking-tight">Abastecimento</h1>
         <p className="text-body text-ink-muted">{veiculo.nome}</p>
       </div>
 
-      <div className="grid grid-cols-2 gap-3">
+      <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,9.5rem),1fr))] gap-3">
         <Input
           label="Data"
           name="data"
@@ -190,7 +190,7 @@ export function FormAbastecimento({ veiculo, postos, hoje, userId }: Props) {
                 type="button"
                 onClick={() => setPosto(p)}
                 className={cn(
-                  "rounded-full border px-3 py-1.5 text-caption transition-colors",
+                  "inline-flex min-h-11 items-center rounded-full border px-3.5 text-caption transition-colors",
                   posto === p
                     ? "border-accent bg-accent-soft text-ink"
                     : "border-line text-ink-muted",
