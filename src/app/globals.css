@@ -160,3 +160,30 @@
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Impressão / "Salvar como PDF": sempre claro, sem sombras, margens de A4 */
+@media print {
+  /* html:root:not(...) vence :root:not([data-theme="light"]) do tema escuro */
+  html:root:not([data-theme="__print"]) {
+    color-scheme: light;
+    --bg: #ffffff;
+    --surface: #ffffff;
+    --surface-2: #f4f1ec;
+    --ink: #111111;
+    --ink-muted: #555049;
+    --line: #d8d1c6;
+    --accent: #8a5a3b;
+    --accent-soft: #f2e6db;
+    --shadow-color: 0 0 0;
+  }
+  @page {
+    size: A4;
+    margin: 16mm 14mm;
+  }
+  * {
+    box-shadow: none !important;
+  }
+  .quebra-evitar {
+    break-inside: avoid;
+  }
+}
