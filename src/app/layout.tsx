@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
+import { RegistrarSW } from "@/components/pwa/registrar-sw";
 import { Providers } from "./providers";
 
 const instrumentSans = localFont({
@@ -16,6 +17,7 @@ export const metadata: Metadata = {
   title: { default: "Rodagem", template: "%s · Rodagem" },
   description: "Abastecimentos, manutenção e revisões dos seus veículos num lugar só.",
   applicationName: "Rodagem",
+  appleWebApp: { capable: true, title: "Rodagem", statusBarStyle: "default" },
 };
 
 export const viewport: Viewport = {
@@ -33,6 +35,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html lang="pt-BR" className={`${instrumentSans.variable} h-full antialiased`}>
       <body className="min-h-full bg-bg text-ink">
         <Providers>{children}</Providers>
+        <RegistrarSW />
       </body>
     </html>
   );

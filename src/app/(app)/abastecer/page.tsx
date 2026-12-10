@@ -16,7 +16,7 @@ export default function AbastecerPage() {
 }
 
 async function Conteudo() {
-  const { atual, supabase } = await contextoVeiculo();
+  const { usuario, atual, supabase } = await contextoVeiculo();
   if (!atual) return null;
 
   // Postos já usados pelo próprio usuário (RLS), mais recentes primeiro, sem repetir.
@@ -33,6 +33,7 @@ async function Conteudo() {
       veiculo={{ id: atual.id, nome: atual.nome, kmAtual: atual.kmAtual }}
       postos={postos}
       hoje={hojeNoBrasil()}
+      userId={usuario.id}
     />
   );
 }

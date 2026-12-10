@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { NavInferior } from "@/components/app/nav-inferior";
 import { SeletorVeiculo } from "@/components/app/seletor-veiculo";
+import { Sincronizador } from "@/components/pwa/sincronizador";
 import { Logo } from "@/components/marca";
 import { Skeleton } from "@/components/ui";
 import { contextoVeiculo } from "@/lib/veiculos/dados";
@@ -18,10 +19,18 @@ export default function AppLayout({ children }: LayoutProps<"/">) {
           <Seletor />
         </Suspense>
       </header>
+      <Suspense>
+        <Fila />
+      </Suspense>
       {children}
       <NavInferior />
     </div>
   );
+}
+
+async function Fila() {
+  const { usuario } = await contextoVeiculo();
+  return <Sincronizador userId={usuario.id} />;
 }
 
 async function Seletor() {

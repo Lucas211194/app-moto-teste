@@ -14,15 +14,15 @@ Araras-SP. Contato para assuntos de privacidade: [e-mail de contato].
 
 Coletamos só o necessário para o app funcionar.
 
-| Dado                                                                      | Para quê                                                                                                                                                                                                                | Base legal (LGPD, art. 7º)               |
-| ------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------- |
-| E-mail e senha (a senha é guardada só como hash pelo Supabase)            | Criar a conta e fazer login                                                                                                                                                                                             | Execução de contrato (V)                 |
-| Nome e foto do perfil do Google, se você entrar com o Google              | Mostrar seu nome no app                                                                                                                                                                                                 | Execução de contrato (V)                 |
-| Cidade e UF                                                               | Mostrar onde você está e preencher registros                                                                                                                                                                            | Consentimento (I), pedido na hora        |
-| Localização do aparelho                                                   | **Só** para descobrir a cidade. As coordenadas, arredondadas para cerca de 1 km, vão do nosso servidor para o serviço Nominatim (OpenStreetMap), que devolve a cidade. Elas **não são gravadas nem registradas em log** | Consentimento (I), pedido pelo navegador |
-| Moto: nome, placa (opcional), foto (opcional)                             | Identificar o veículo                                                                                                                                                                                                   | Execução de contrato (V)                 |
-| Abastecimentos, km, manutenções, valores, postos e oficinas               | É o próprio objetivo do app: histórico, consumo e alertas                                                                                                                                                               | Execução de contrato (V)                 |
-| Registros técnicos de acesso (IP, data e hora), mantidos pelos provedores | Segurança: detectar abusos e investigar incidentes                                                                                                                                                                      | Legítimo interesse (IX)                  |
+| Dado                                                                                                   | Para quê                                                                                                                                                                                                                | Base legal (LGPD, art. 7º)               |
+| ------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------- |
+| E-mail e senha (a senha é guardada só como hash pelo Supabase)                                         | Criar a conta e fazer login                                                                                                                                                                                             | Execução de contrato (V)                 |
+| Nome e foto do perfil do Google, se você entrar com o Google                                           | Mostrar seu nome no app                                                                                                                                                                                                 | Execução de contrato (V)                 |
+| Cidade e UF                                                                                            | Mostrar onde você está e preencher registros                                                                                                                                                                            | Consentimento (I), pedido na hora        |
+| Localização do aparelho                                                                                | **Só** para descobrir a cidade. As coordenadas, arredondadas para cerca de 1 km, vão do nosso servidor para o serviço Nominatim (OpenStreetMap), que devolve a cidade. Elas **não são gravadas nem registradas em log** | Consentimento (I), pedido pelo navegador |
+| Veículo (moto, carro ou outro): nome, placa, capacidade do tanque e foto, todos opcionais menos o nome | Identificar o veículo e estimar a autonomia                                                                                                                                                                             | Execução de contrato (V)                 |
+| Abastecimentos, km, manutenções, valores, postos e oficinas                                            | É o próprio objetivo do app: histórico, consumo e alertas                                                                                                                                                               | Execução de contrato (V)                 |
+| Registros técnicos de acesso (IP, data e hora), mantidos pelos provedores                              | Segurança: detectar abusos e investigar incidentes                                                                                                                                                                      | Legítimo interesse (IX)                  |
 
 Não coletamos dados sensíveis, não vendemos dados, não fazemos perfis de
 publicidade e não usamos seus dados para treinar inteligência artificial.
@@ -42,8 +42,18 @@ dados, feita com prestadores que adotam cláusulas de proteção de dados (LGPD,
 ## 4. Cookies
 
 Usamos **apenas cookies essenciais**: os de sessão do login (para você continuar
-conectado). Não usamos cookies de análise, de publicidade ou de terceiros, por isso
+conectado) e um que lembra qual veículo você escolheu no seletor. Não usamos cookies de análise, de publicidade ou de terceiros, por isso
 não há banner de consentimento de cookies.
+
+### Dados guardados no seu aparelho
+
+Para funcionar sem sinal (no posto, por exemplo), o app guarda no próprio aparelho:
+
+- a tela de registrar abastecimento e os arquivos do app, para abrir offline;
+- abastecimentos feitos sem conexão, até serem enviados (aí são apagados).
+
+Nada disso é enviado a terceiros. Ao **sair da conta**, o app apaga tudo o que guardou
+no aparelho.
 
 ## 5. Por quanto tempo guardamos
 

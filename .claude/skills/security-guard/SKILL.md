@@ -36,7 +36,7 @@ Checklist obrigatório. Se uma regra não puder ser cumprida, pare e avise o usu
 ## 4. Sessão e transporte (M5/M9)
 
 - Login só pelo fluxo oficial do Supabase (`@supabase/ssr`, cookies, PKCE). Google via `signInWithOAuth` no navegador + `/auth/callback`.
-- Nada de token, sessão ou dado pessoal em `localStorage`/`sessionStorage`.
+- Nada de token, sessão ou dado pessoal em `localStorage`/`sessionStorage`. Única exceção: a fila offline de abastecimentos no IndexedDB (`src/lib/offline`), ligada ao `userId`, apagada ao enviar e ao sair (`limparDadosLocais`). Service worker (`public/sw.js`) nunca guarda `/api`, `/auth` nem respostas de POST; páginas em cache só as da lista `PAGINAS_OFFLINE`.
 - Links de e-mail usam `NEXT_PUBLIC_SITE_URL` (obrigatória em produção); nunca montar URL a partir de `Host`/`X-Forwarded-Host`.
 - Cabeçalhos de `next.config.ts` (CSP, HSTS, nosniff, frame DENY) não podem ser afrouxados; origem nova na CSP só com motivo.
 - Rota nova pública → `src/lib/auth/rotas.ts`; arquivo estático novo → extensão no `matcher` do `src/proxy.ts`.

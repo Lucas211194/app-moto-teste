@@ -2,17 +2,8 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { IconeVeiculo } from "@/components/app/seletor-veiculo";
 import { Aviso } from "@/components/auth/partes";
-import {
-  Button,
-  Card,
-  EmptyState,
-  Plate,
-  Progress,
-  Skeleton,
-  Stat,
-  estiloBotao,
-} from "@/components/ui";
-import { sair } from "@/lib/auth/actions";
+import { BotaoSair } from "@/components/pwa/botao-sair";
+import { Card, EmptyState, Plate, Progress, Skeleton, Stat, estiloBotao } from "@/components/ui";
 import { calcularConsumo, estimarAutonomia } from "@/lib/calculos";
 import { fmtData, fmtKm, fmtKml, fmtLitros, fmtReais } from "@/lib/formato";
 import { abastecimentosDoVeiculo, contextoVeiculo } from "@/lib/veiculos/dados";
@@ -46,6 +37,11 @@ async function Conteudo({ searchParams }: Pick<PageProps<"/">, "searchParams">) 
         </Aviso>
       )}
       {params.salvo === "1" && <Aviso tom="sucesso">Abastecimento registrado.</Aviso>}
+      {params.offline === "1" && (
+        <Aviso tom="info">
+          Sem sinal agora: o abastecimento ficou guardado no aparelho e será enviado sozinho.
+        </Aviso>
+      )}
 
       <Card className="grid gap-5">
         <div className="flex items-center gap-4">
@@ -124,11 +120,7 @@ async function Conteudo({ searchParams }: Pick<PageProps<"/">, "searchParams">) 
         )}
       </section>
 
-      <form action={sair} className="justify-self-center">
-        <Button type="submit" variant="ghost">
-          Sair da conta
-        </Button>
-      </form>
+      <BotaoSair userId={usuario.id} />
     </div>
   );
 }

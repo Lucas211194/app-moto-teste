@@ -12,7 +12,7 @@ import {
   type CampoValor,
   type Valores,
 } from "@/lib/abastecimentos/campos";
-import { registrarAbastecimento } from "@/lib/abastecimentos/actions";
+import { enviarOuGuardar } from "@/lib/offline/enviar";
 import type { EntradaAbastecimento } from "@/lib/abastecimentos/validacao";
 import { fmtKm } from "@/lib/formato";
 
@@ -20,6 +20,8 @@ interface Props {
   veiculo: { id: string; nome: string; kmAtual: number | null };
   postos: string[];
   hoje: string;
+  /** Dono da fila offline (sem sinal, o registro fica guardado no aparelho). */
+  userId: string;
 }
 
 const ROTULOS: Record<CampoValor, { label: string; suffix: string; placeholder: string }> = {
@@ -28,7 +30,7 @@ const ROTULOS: Record<CampoValor, { label: string; suffix: string; placeholder: 
   precoLitro: { label: "Preço por litro", suffix: "R$/L", placeholder: "0,000" },
 };
 
-export function FormAbastecimento({ veiculo, postos, hoje }: Props) {
+export function FormAbastecimento({ veiculo, postos, hoje, userId }: Props) {
   const router = useRouter();
   const listaPostos = useId();
   const [pendente, iniciar] = useTransition();
@@ -75,9 +77,9 @@ export function FormAbastecimento({ veiculo, postos, hoje }: Props) {
 
     iniciar(async () => {
       try {
-        const r = await registrarAbastecimento(entrada);
+        const r = await enviarOuGuardar(entrada, userId);
         if (r.ok) {
-          router.push("/?salvo=1");
+          router.push("offline" in r ? "/?offline=1" : "/?salvo=1");
           router.refresh();
           return;
         }
