@@ -52,7 +52,9 @@ Para funcionar sem sinal (no posto, por exemplo), o app guarda no próprio apare
 - a tela de registrar abastecimento e os arquivos do app, para abrir offline;
 - abastecimentos feitos sem conexão, até serem enviados (aí são apagados);
 - seus **Ajustes** (tamanho do texto, contraste, cores, botões, mão, animações). Eles
-  nunca vão para o nosso servidor, porque podem dizer algo sobre a sua saúde.
+  nunca vão para o nosso servidor, porque podem dizer algo sobre a sua saúde;
+- uma marca de que a abertura animada já passou nesta sessão, para ela não repetir.
+  Some sozinha quando o app ou a aba é fechado.
 
 Nada disso é enviado a terceiros. Ao **sair da conta**, o app apaga tudo o que guardou
 no aparelho.
