@@ -10,7 +10,7 @@ export const ROTA_BOAS_VINDAS = "/boas-vindas";
 const SO_VISITANTES = ["/login", "/cadastro", "/esqueci-senha"];
 
 /** Rotas abertas a todos (com ou sem login). */
-const PUBLICAS = ["/auth", "/termos", "/privacidade", "/ui-kit", "/offline"];
+const PUBLICAS = ["/auth", "/termos", "/privacidade", "/ui-kit", "/offline", "/ajustes"];
 
 function comecaCom(pathname: string, base: string) {
   return pathname === base || pathname.startsWith(`${base}/`);

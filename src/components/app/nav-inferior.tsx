@@ -21,9 +21,14 @@ const ITENS = [
     rotulo: "Histórico",
     icone: "M7 3h7l5 5v12a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Zm7 0v5h5M9 13h7M9 17h5",
   },
+  {
+    href: "/ajustes",
+    rotulo: "Ajustes",
+    icone: "M4 6h10m4 0h2M4 12h4m4 0h8M4 18h12m4 0h0M16 4v4M10 10v4M18 16v4",
+  },
 ] as const;
 
-/** Barra de navegação no rodapé (alcance do polegar no celular). */
+/** Barra de navegação no rodapé (alcance do polegar). Canhoto: ordem espelhada pelo Ajuste. */
 export function NavInferior() {
   const atual = usePathname();
   return (
@@ -31,16 +36,16 @@ export function NavInferior() {
       aria-label="Principal"
       className="fixed inset-x-0 bottom-0 z-20 border-t border-line bg-bg/95 pb-[env(safe-area-inset-bottom)] backdrop-blur print:hidden"
     >
-      <ul className="mx-auto grid max-w-md grid-cols-3">
+      <ul className="mao-espelhar mx-auto flex max-w-md">
         {ITENS.map((item) => {
           const ativo = item.href === "/" ? atual === "/" : atual.startsWith(item.href);
           return (
-            <li key={item.href}>
+            <li key={item.href} className="flex-1">
               <Link
                 href={item.href}
                 aria-current={ativo ? "page" : undefined}
                 className={cn(
-                  "flex flex-col items-center gap-1 py-2.5 text-[0.6875rem] font-semibold",
+                  "flex min-h-[var(--alvo-min)] flex-col items-center justify-center gap-1 py-2.5 text-caption font-semibold",
                   ativo ? "text-accent" : "text-ink-muted",
                 )}
               >
