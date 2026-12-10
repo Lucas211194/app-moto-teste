@@ -9,9 +9,9 @@ export default function AuthLayout({ children }: LayoutProps<"/">) {
           aria-hidden
           className="grid size-9 place-items-center rounded-control bg-primary text-sm font-bold text-primary-ink"
         >
-          MM
+          R
         </span>
-        <span className="text-body font-semibold">Minha Moto</span>
+        <span className="text-body font-semibold">Rodagem</span>
       </header>
 
       <main className="flex-1">{children}</main>

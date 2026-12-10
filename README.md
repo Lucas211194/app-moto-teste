@@ -1,8 +1,8 @@
-# Minha Moto (app-moto-teste)
+# Rodagem (app-moto-teste)
 
-Controle de abastecimentos, manutenção e revisões da moto. Mobile-first, gratuito e sem anúncios.
+Controle de abastecimentos, manutenção e revisões dos seus veículos (moto, carro e outros). Mobile-first, gratuito e sem anúncios.
 
-> Nome provisório. O README completo (passo a passo do Supabase, Google OAuth e deploy) entra no último commit da primeira versão.
+> O README completo (passo a passo do Supabase, Google OAuth e deploy) entra no último commit da primeira versão.
 
 ## O que o app faz
 

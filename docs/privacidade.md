@@ -1,4 +1,4 @@
-# Política de Privacidade — Minha Moto
+# Política de Privacidade — Rodagem
 
 > **Rascunho.** Revise os trechos entre colchetes antes de publicar. Este texto
 > não substitui a orientação de um advogado.
@@ -7,7 +7,7 @@
 
 ## 1. Quem é o responsável (controlador)
 
-O Minha Moto é um projeto pessoal de [nome completo], pessoa física, residente em
+O Rodagem é um projeto pessoal de [nome completo], pessoa física, residente em
 Araras-SP. Contato para assuntos de privacidade: [e-mail de contato].
 
 ## 2. Quais dados coletamos e para quê

@@ -28,7 +28,7 @@ export default function UiKitPage() {
     <main className="mx-auto grid max-w-lg gap-8 px-5 py-8">
       <header>
         <p className="text-caption text-ink-muted">Sistema de design</p>
-        <h1 className="text-display font-semibold">Minha Moto</h1>
+        <h1 className="text-display font-semibold">Rodagem</h1>
       </header>
 
       <section className="grid gap-3">

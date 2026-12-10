@@ -94,4 +94,4 @@ Código:
 - [ ] Rodar o Security Advisor do Supabase e zerar os avisos
 - [ ] Escolher a licença do código (`LICENSE`)
 - [ ] README completo: Supabase, Google OAuth e deploy
-- [ ] Nome definitivo do app e do repositório
+- [ ] Nome definitivo do app e do repositório (app: **Rodagem**; falta renomear o repositório)

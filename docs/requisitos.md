@@ -1,6 +1,6 @@
 # Os 40 requisitos de segurança e conformidade
 
-Situação de cada item no Minha Moto.
+Situação de cada item no Rodagem.
 
 ✅ pronto · 🔜 entra no commit indicado · 📝 depende de uma ação do dono do projeto · ➖ não se aplica (app gratuito, sem pagamentos e sem anúncios)
 

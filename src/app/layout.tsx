@@ -13,9 +13,9 @@ const instrumentSans = localFont({
 });
 
 export const metadata: Metadata = {
-  title: { default: "Minha Moto", template: "%s · Minha Moto" },
-  description: "Abastecimentos, manutenção e revisões da sua moto num lugar só.",
-  applicationName: "Minha Moto",
+  title: { default: "Rodagem", template: "%s · Rodagem" },
+  description: "Abastecimentos, manutenção e revisões dos seus veículos num lugar só.",
+  applicationName: "Rodagem",
 };
 
 export const viewport: Viewport = {

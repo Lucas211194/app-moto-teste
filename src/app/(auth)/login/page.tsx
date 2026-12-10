@@ -10,7 +10,7 @@ export default function LoginPage() {
     <>
       <Cabecalho
         titulo="Entrar"
-        texto="Abastecimentos, manutenção e revisões da sua moto num lugar só."
+        texto="Abastecimentos, manutenção e revisões dos seus veículos num lugar só."
       />
       <Suspense>
         <FormLogin />

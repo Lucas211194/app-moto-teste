@@ -11,7 +11,7 @@ import { exigirUsuario } from "@/lib/auth/sessao";
 export default function Home() {
   return (
     <main className="mx-auto flex min-h-dvh max-w-md flex-col gap-6 px-5 py-10">
-      <h1 className="text-display font-semibold">Minha Moto</h1>
+      <h1 className="text-display font-semibold">Rodagem</h1>
       <Suspense fallback={<Skeleton className="h-28" />}>
         <Boasvindas />
       </Suspense>

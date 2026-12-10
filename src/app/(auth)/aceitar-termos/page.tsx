@@ -13,7 +13,7 @@ export default function AceitarTermosPage() {
     <>
       <Cabecalho
         titulo="Antes de começar"
-        texto="Para usar o Minha Moto, leia e aceite os Termos de Uso e a Política de Privacidade. Eles explicam quais dados guardamos e por quê."
+        texto="Para usar o Rodagem, leia e aceite os Termos de Uso e a Política de Privacidade. Eles explicam quais dados guardamos e por quê."
       />
       <Suspense>
         <SoSemAceite>
