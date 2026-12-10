@@ -161,6 +161,108 @@
   }
 }
 
+/* ───────────── Acessibilidade (Ajustes; atributos data-* no <html>) ───────────── */
+
+/* Tamanho do texto: tudo é medido em rem, então espaços e botões crescem junto */
+html[data-texto="grande"] {
+  font-size: 112.5%;
+}
+html[data-texto="muito-grande"] {
+  font-size: 125%;
+}
+
+/* Área mínima de toque; "grandes" garante 48 px e mais espaço entre itens */
+:root {
+  --alvo-min: 2.75rem;
+}
+html[data-alvos="grandes"] {
+  --alvo-min: 3.25rem;
+}
+
+/* Alto contraste (html:root vence o seletor do tema escuro) */
+html:root[data-contraste="alto"] {
+  --ink: #000000;
+  --ink-muted: #2b2824;
+  --line: #6b6359;
+  --accent: #6e4428;
+  --primary: #15181b;
+}
+@media (prefers-color-scheme: dark) {
+  html:root[data-contraste="alto"]:not([data-theme="light"]) {
+    --ink: #ffffff;
+    --ink-muted: #e4ded6;
+    --line: #8d867c;
+    --accent: #e0a87c;
+    --primary: #f4f1ec;
+  }
+}
+html:root[data-contraste="alto"][data-theme="dark"] {
+  --ink: #ffffff;
+  --ink-muted: #e4ded6;
+  --line: #8d867c;
+  --accent: #e0a87c;
+  --primary: #f4f1ec;
+}
+html[data-contraste="alto"] a {
+  text-decoration-line: underline;
+  text-underline-offset: 0.15em;
+}
+html[data-contraste="alto"] :focus-visible {
+  outline-width: 3px;
+}
+
+/* Daltonismo: azul (em dia), laranja (perto), vermelhão (vencido) — paleta Okabe-Ito,
+   distinguível em protanopia, deuteranopia e tritanopia. Ícones e textos também
+   indicam o estado, então a cor nunca é a única pista. */
+html:root[data-cores="daltonismo"] {
+  --success: #005a8d;
+  --success-soft: #e1eef7;
+  --warning: #8a5300;
+  --warning-soft: #fdf0d5;
+  --danger: #b33f00;
+  --danger-soft: #fbe5d9;
+}
+@media (prefers-color-scheme: dark) {
+  html:root[data-cores="daltonismo"]:not([data-theme="light"]) {
+    --success: #56b4e9;
+    --success-soft: #10283a;
+    --warning: #e6a23c;
+    --warning-soft: #34270f;
+    --danger: #f08a4b;
+    --danger-soft: #3a2012;
+  }
+}
+
+/* Animações desligadas pelo Ajustes (além do "reduzir movimento" do sistema) */
+html[data-animacao="reduzida"] *,
+html[data-animacao="reduzida"] *::before,
+html[data-animacao="reduzida"] *::after {
+  animation-duration: 0.01ms !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+
+/* Uma mão (esquerda): espelha a navegação do rodapé e a posição das ações */
+html[data-mao="esquerda"] .mao-espelhar {
+  flex-direction: row-reverse;
+}
+
+/* Link "pular para o conteúdo": só aparece ao navegar pelo teclado */
+.pular-conteudo {
+  position: absolute;
+  left: 0.75rem;
+  top: -4rem;
+  z-index: 50;
+  border-radius: var(--radius-control);
+  background: var(--primary);
+  color: var(--primary-ink);
+  padding: 0.75rem 1rem;
+  font-weight: 600;
+}
+.pular-conteudo:focus {
+  top: 0.75rem;
+}
+
 /* Impressão / "Salvar como PDF": sempre claro, sem sombras, margens de A4 */
 @media print {
   /* html:root:not(...) vence :root:not([data-theme="light"]) do tema escuro */
